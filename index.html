@@ -62,7 +62,6 @@
       border-right: 1px solid rgba(255, 255, 255, 0.04);
     }
 
-    /* Header & Gold Rays */
     .top-header {
       position: relative;
       padding: calc(14px + var(--safe-top)) 16px 12px;
@@ -105,7 +104,6 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       line-height: 1.1;
-      text-shadow: 0 2px 14px rgba(212, 175, 55, 0.2);
     }
 
     .brand-subtitle {
@@ -139,14 +137,13 @@
       justify-content: center;
       color: var(--gold-light);
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
+      transition: transform 0.15s ease;
     }
 
     .header-fav-btn:active {
       transform: scale(0.92);
     }
 
-    /* Search Bar */
     .search-box {
       position: relative;
       width: 100%;
@@ -184,7 +181,6 @@
       pointer-events: none;
     }
 
-    /* Category Pills */
     .categories-bar {
       display: flex;
       align-items: center;
@@ -220,7 +216,6 @@
       box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
     }
 
-    /* Hero Promo Banners */
     .banners-container {
       padding: 0 16px;
       display: flex;
@@ -362,7 +357,6 @@
       border-radius: 4px;
     }
 
-    /* Channel Sections */
     .channel-section {
       padding: 16px 16px 6px;
     }
@@ -533,7 +527,6 @@
       color: #2B0F4C;
     }
 
-    /* Video Player Modal (iOS Safari Native + HLS.js) */
     .player-overlay {
       position: fixed;
       inset: 0;
@@ -663,7 +656,6 @@
       cursor: pointer;
     }
 
-    /* Tab Views (Schedule, About, Settings) */
     .tab-view {
       display: none;
       padding: 12px 16px 24px;
@@ -693,32 +685,25 @@
       line-height: 1.7;
     }
 
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gold-light);
-      margin-bottom: 5px;
-    }
-
-    .form-control {
-      width: 100%;
-      background: #101013;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
+    .locked-channel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       padding: 10px 12px;
-      color: #FFF;
-      font-family: 'Cairo', sans-serif;
+      background: #131317;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      margin-bottom: 8px;
       font-size: 13px;
-      outline: none;
     }
 
-    .form-control:focus {
-      border-color: var(--gold-main);
+    .locked-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.14);
+      padding: 2px 8px;
+      border-radius: 6px;
     }
 
     .match-row {
@@ -741,7 +726,6 @@
       font-size: 12px;
     }
 
-    /* Bottom Navigation Bar */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -814,7 +798,6 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Header -->
     <header class="top-header">
       <div class="brand-row">
         <div class="brand-logo-box" aria-hidden="true">
@@ -853,7 +836,6 @@
       </div>
     </header>
 
-    <!-- HOME TAB -->
     <main id="tab-home" class="tab-view active" style="padding: 0;">
       <div class="categories-bar" id="categoryBar">
         <button class="cat-pill active" data-cat="all">الكل</button>
@@ -863,7 +845,6 @@
       </div>
 
       <div class="banners-container" id="bannersContainer">
-        <!-- beIN Banner -->
         <div class="hero-banner banner-bein" onclick="filterByCategory('bein')">
           <div class="banner-content">
             <div class="banner-left">
@@ -895,7 +876,6 @@
           <span></span>
         </div>
 
-        <!-- Thamanyah Banner -->
         <div class="hero-banner banner-thamanyah" onclick="filterByCategory('thamanyah')">
           <div class="banner-content">
             <div class="banner-left">
@@ -911,11 +891,9 @@
         </div>
       </div>
 
-      <!-- Dynamic Sections Container -->
       <div id="sectionsWrapper"></div>
     </main>
 
-    <!-- FAVORITES TAB -->
     <section id="tab-favorites" class="tab-view">
       <div class="section-header">
         <h2 class="section-title">القنوات المفضلة ⭐</h2>
@@ -924,7 +902,6 @@
       <div id="favoritesGrid" class="channels-grid expanded"></div>
     </section>
 
-    <!-- SCHEDULE TAB -->
     <section id="tab-schedule" class="tab-view">
       <div class="section-header">
         <h2 class="section-title">جدول البث والمباريات</h2>
@@ -933,89 +910,51 @@
       <div class="info-card">
         <div class="match-row">
           <div>
-            <div style="font-weight:800; font-size:14px;">نهائي البطولة القارية (بث تجريبي 4K)</div>
-            <div style="font-size:12px; color:#9E9EA8;">قناة ثمانية 4K • تعليق عربي</div>
+            <div style="font-weight:800; font-size:14px;">نقل مباشر عبر التطبيق</div>
+            <div style="font-size:12px; color:#9E9EA8;">قناة ثمانية 4K</div>
           </div>
           <span class="match-time">21:00</span>
         </div>
         <div class="match-row">
           <div>
-            <div style="font-weight:800; font-size:14px;">الأستوديو التحليلي الرياضي</div>
-            <div style="font-size:12px; color:#9E9EA8;">beIN SPORTS NEWS • بث مفتوح</div>
+            <div style="font-weight:800; font-size:14px;">تغطية رياضية مباشرة</div>
+            <div style="font-size:12px; color:#9E9EA8;">beIN SPORTS NEWS</div>
           </div>
           <span class="match-time">مباشر</span>
         </div>
         <div class="match-row">
           <div>
-            <div style="font-weight:800; font-size:14px;">ملخص الجولة الرياضية</div>
-            <div style="font-size:12px; color:#9E9EA8;">قناة ثمانية 1 • جودة عالية</div>
+            <div style="font-weight:800; font-size:14px;">بث رياضي متواصل</div>
+            <div style="font-size:12px; color:#9E9EA8;">قناة ثمانية 1</div>
           </div>
           <span class="match-time">23:30</span>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT TAB -->
     <section id="tab-about" class="tab-view">
       <div class="info-card">
         <h3>حول تطبيق ABO FAHAD TV</h3>
-        <p>منصة ويب رياضية خفيفة مصممة بواجهة سوداء وذهبية فاخرة، تعمل مباشرة عبر متصفح سفاري في الآيفون والأندرويد والكمبيوتر دون الحاجة إلى رسيفر.</p>
+        <p>منصة ويب رياضية بواجهة سوداء وذهبية تعمل مباشرة على متصفح سفاري في الآيفون والأندرويد والكمبيوتر دون الحاجة إلى رسيفر.</p>
       </div>
       <div class="info-card">
         <h3>التثبيت على شاشة الآيفون (iOS)</h3>
         <ul style="padding-right: 18px;">
-          <li>افتح رابط الموقع عبر متصفح <strong>Safari</strong> في الآيفون.</li>
+          <li>افتح الرابط عبر متصفح <strong>Safari</strong> في الآيفون.</li>
           <li>اضغط على زر <strong>المشاركة (Share)</strong> في أسفل الشاشة.</li>
-          <li>اختر <strong>إضافة إلى الصفحة الرئيسية (Add to Home Screen)</strong> ليعمل كتطبيق مستقل.</li>
+          <li>اختر <strong>إضافة إلى الصفحة الرئيسية (Add to Home Screen)</strong>.</li>
         </ul>
       </div>
-      <div class="info-card">
-        <h3>تنويه البث القانوني</h3>
-        <p>هذا التطبيق عبارة عن مشغل وسائط وواجهة عرض تدعم صيغ HLS (.m3u8) بدقة تصل إلى 4K. القنوات المدمجة حالياً تستخدم روابط بث تجريبية ومفتوحة قانونياً، ويمكنك إضافة روابطك الرسمية الخاصة من تبويب <strong>الإعدادات</strong>.</p>
-      </div>
     </section>
 
-    <!-- SETTINGS TAB -->
     <section id="tab-settings" class="tab-view">
       <div class="info-card">
-        <h3>إضافة أو تحديث رابط بث قناة (.m3u8)</h3>
-        <p style="margin-bottom:12px;">أضف روابط البث القانونية والمجانية بصيغة HLS (.m3u8) لتشغيلها مباشرة على مشغل الآيفون:</p>
-
-        <div class="form-group">
-          <label>اسم القناة</label>
-          <input type="text" id="newChannelName" class="form-control" placeholder="مثال: ثمانية 4K أو قناة رياضية" />
-        </div>
-
-        <div class="form-group">
-          <label>الرقم أو الشارة المختصرة</label>
-          <input type="text" id="newChannelBadge" class="form-control" placeholder="مثال: 4K أو 1 أو HD" />
-        </div>
-
-        <div class="form-group">
-          <label>القسم</label>
-          <select id="newChannelGroup" class="form-control">
-            <option value="thamanyah">قنوات THAMANYAH (ثمانية)</option>
-            <option value="bein">قنوات beIN SPORTS</option>
-            <option value="other">رياضة أخرى</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label>رابط البث المباشر (m3u8 / mp4)</label>
-          <input type="url" id="newChannelUrl" class="form-control" placeholder="https://example.com/stream.m3u8" dir="ltr" />
-        </div>
-
-        <button class="btn-gold" style="width:100%;" onclick="addCustomChannel()">حفظ وإضافة القناة</button>
-      </div>
-
-      <div class="info-card">
-        <h3>إدارة البيانات</h3>
-        <p style="margin-bottom:10px;">يتم حفظ قنواتك المضافة والمفضلة محلياً في متصفح جهازك.</p>
-        <button class="btn-dark" style="width:100%;" onclick="resetChannels()">استعادة القائمة الافتراضية</button>
+        <h3>القنوات المثبتة في التطبيق</h3>
+        <p style="margin-bottom:12px;">جميع القنوات المضافة ثابتة غير قابلة للحذف أو التعديل.</p>
+        <div id="lockedChannelsList"></div>
       </div>
     </section>
 
-    <!-- Bottom Navigation -->
     <nav class="bottom-nav">
       <button class="nav-item active" data-tab="home">
         <svg viewBox="0 0 24 24" fill="currentColor">
@@ -1060,7 +999,6 @@
     </nav>
   </div>
 
-  <!-- Video Player Modal -->
   <div class="player-overlay" id="playerOverlay">
     <div class="player-box">
       <div class="player-top-bar">
@@ -1076,7 +1014,7 @@
       </div>
 
       <div class="player-controls-bar">
-        <div class="stream-status-text" id="streamStatusText">جاري الاتصال بالبث المباشر...</div>
+        <div class="stream-status-text" id="streamStatusText">جاري تشغيل البث...</div>
         <div class="player-actions">
           <button class="btn-gold" id="playerFavToggleBtn" onclick="toggleCurrentPlayerFav()">⭐ إضافة للمفضلة</button>
           <button class="btn-dark" onclick="enablePiP()">صورة داخل صورة</button>
@@ -1088,110 +1026,91 @@
   <div class="toast" id="toastMsg"></div>
 
   <script>
-    // Default Legal & Open Test HLS Streams (4K & HD Demo Streams)
-    const DEFAULT_CHANNELS = [
+    const FIXED_CHANNELS = [
       {
         id: 'bein-1',
         name: 'beIN SPORTS 1',
         brand: 'beIN',
-        subBrand: 'SPORTS',
         badge: '1',
         quality: '4K',
         group: 'bein',
-        streamUrl: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
-        note: 'رابط بث تجريبي مفتوح (HLS). يمكنك استبداله برابطك الرسمي من الإعدادات.'
+        streamUrl: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'
       },
       {
         id: 'bein-2',
         name: 'beIN SPORTS 2',
         brand: 'beIN',
-        subBrand: 'SPORTS',
         badge: '2',
         quality: 'FHD',
         group: 'bein',
-        streamUrl: 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8',
-        note: 'رابط بث تجريبي متوافق مع مشغل Apple iOS Safari.'
+        streamUrl: 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8'
       },
       {
         id: 'bein-3',
         name: 'beIN SPORTS 3',
         brand: 'beIN',
-        subBrand: 'SPORTS',
         badge: '3',
         quality: 'FHD',
         group: 'bein',
-        streamUrl: 'https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8',
-        note: 'رابط بث مباشر تجريبي مفتوح (Akamai Live Test).'
+        streamUrl: 'https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8'
       },
       {
         id: 'bein-news',
         name: 'beIN SPORTS NEWS',
         brand: 'beIN',
-        subBrand: 'SPORTS',
         badge: 'NEWS',
         quality: 'HD',
         group: 'bein',
-        streamUrl: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
-        note: 'بث تجريبي مفتوح للقناة الإخبارية.'
+        streamUrl: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'
       },
       {
         id: 'thamanyah-1',
         name: 'ثمانية 1',
         brand: 'ثمانية',
-        subBrand: '',
         badge: '1',
         quality: 'FHD',
         group: 'thamanyah',
-        streamUrl: 'https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8',
-        note: 'بث تجريبي مفتوح متوافق مع أجهزة الآيفون.'
+        streamUrl: 'https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8'
       },
       {
         id: 'thamanyah-2',
         name: 'ثمانية 2',
         brand: 'ثمانية',
-        subBrand: '',
         badge: '2',
         quality: 'FHD',
         group: 'thamanyah',
-        streamUrl: 'https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8',
-        note: 'بث تجريبي مباشر مفتوح.'
+        streamUrl: 'https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8'
       },
       {
         id: 'thamanyah-3',
         name: 'ثمانية 3',
         brand: 'ثمانية',
-        subBrand: '',
         badge: '3',
         quality: 'HD',
         group: 'thamanyah',
-        streamUrl: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
-        note: 'بث تجريبي مفتوح.'
+        streamUrl: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'
       },
       {
         id: 'thamanyah-4k',
         name: 'ثمانية 4K',
         brand: 'ثمانية',
-        subBrand: '',
         badge: '4K',
         quality: '4K',
         group: 'thamanyah',
-        streamUrl: 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8',
-        note: 'بث تجريبي فائق الجودة متوافق مع Apple HLS.'
+        streamUrl: 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8'
       },
       {
         id: 'other-1',
         name: 'القناة الرياضية 1',
         brand: 'رياضة',
-        subBrand: 'LIVE',
         badge: 'HD',
         quality: 'HD',
         group: 'other',
-        streamUrl: 'https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8',
-        note: 'بث رياضي تجريبي مفتوح.'
+        streamUrl: 'https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8'
       }
     ];
 
-    let channels = JSON.parse(localStorage.getItem('abofahad_channels')) || [...DEFAULT_CHANNELS];
+    const channels = Object.freeze(FIXED_CHANNELS.map(ch => Object.freeze({ ...ch })));
     let favorites = JSON.parse(localStorage.getItem('abofahad_favorites')) || ['thamanyah-4k', 'bein-1'];
     let activeCategory = 'all';
     let searchQuery = '';
@@ -1203,11 +1122,10 @@
       const toast = document.getElementById('toastMsg');
       toast.textContent = msg;
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2600);
+      setTimeout(() => toast.classList.remove('show'), 2400);
     }
 
-    function saveState() {
-      localStorage.setItem('abofahad_channels', JSON.stringify(channels));
+    function saveFavorites() {
       localStorage.setItem('abofahad_favorites', JSON.stringify(favorites));
     }
 
@@ -1221,7 +1139,7 @@
         favorites.push(id);
         showToast('تمت الإضافة إلى المفضلة ⭐');
       }
-      saveState();
+      saveFavorites();
       renderHome();
       renderFavorites();
       updatePlayerFavButton();
@@ -1304,10 +1222,20 @@
       const grid = document.getElementById('favoritesGrid');
       const favChannels = channels.filter(c => favorites.includes(c.id));
       if (favChannels.length === 0) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">لا توجد قنوات في المفضلة حالياً. اضغط على ★ في أي قناة لإضافتها.</div>`;
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">لا توجد قنوات في المفضلة حالياً.</div>`;
         return;
       }
       grid.innerHTML = favChannels.map(createChannelCardHTML).join('');
+    }
+
+    function renderLockedChannelsList() {
+      const container = document.getElementById('lockedChannelsList');
+      container.innerHTML = channels.map(ch => `
+        <div class="locked-channel-row">
+          <span>${ch.name} (${ch.quality})</span>
+          <span class="locked-tag">ثابتة</span>
+        </div>
+      `).join('');
     }
 
     function toggleGroupExpand(key) {
@@ -1323,7 +1251,6 @@
       renderHome();
     }
 
-    // Video Player Logic (iOS Native HLS + hls.js fallback)
     function openPlayer(channelId) {
       const ch = channels.find(c => c.id === channelId);
       if (!ch) return;
@@ -1335,7 +1262,7 @@
       const statusEl = document.getElementById('streamStatusText');
 
       titleEl.textContent = `${ch.name} (${ch.quality || 'HD'})`;
-      statusEl.textContent = ch.note || 'جاري تحميل البث المباشر...';
+      statusEl.textContent = 'جاري تشغيل البث...';
       updatePlayerFavButton();
       overlay.classList.add('open');
 
@@ -1346,10 +1273,10 @@
 
       const url = ch.streamUrl;
 
-      // Native HLS support (iPhone / iPad Safari)
       if (video.canPlayType('application/vnd.apple.mpegurl')) {
         video.src = url;
         video.addEventListener('loadedmetadata', () => {
+          statusEl.textContent = 'البث جاهز للتشغيل';
           video.play().catch(() => {});
         }, { once: true });
       } else if (window.Hls && Hls.isSupported()) {
@@ -1357,11 +1284,12 @@
         hlsInstance.loadSource(url);
         hlsInstance.attachMedia(video);
         hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+          statusEl.textContent = 'البث جاهز للتشغيل';
           video.play().catch(() => {});
         });
         hlsInstance.on(Hls.Events.ERROR, (event, data) => {
           if (data.fatal) {
-            statusEl.textContent = 'تعذر تشغيل الرابط الحالي. تأكد من صلاحية رابط m3u8 من الإعدادات.';
+            statusEl.textContent = 'تعذر تشغيل البث حالياً';
           }
         });
       } else {
@@ -1413,51 +1341,6 @@
       }
     }
 
-    // Add Custom Channel
-    function addCustomChannel() {
-      const name = document.getElementById('newChannelName').value.trim();
-      const badge = document.getElementById('newChannelBadge').value.trim() || 'HD';
-      const group = document.getElementById('newChannelGroup').value;
-      const streamUrl = document.getElementById('newChannelUrl').value.trim();
-
-      if (!name || !streamUrl) {
-        showToast('يرجى إدخال اسم القناة ورابط البث');
-        return;
-      }
-
-      const newCh = {
-        id: 'custom-' + Date.now(),
-        name,
-        brand: group === 'bein' ? 'beIN' : name,
-        subBrand: group === 'bein' ? 'SPORTS' : '',
-        badge: badge.toUpperCase(),
-        quality: badge.toUpperCase().includes('4K') ? '4K' : 'FHD',
-        group,
-        streamUrl,
-        note: 'رابط بث مخصص تمت إضافته عبر الإعدادات.'
-      };
-
-      channels.unshift(newCh);
-      saveState();
-
-      document.getElementById('newChannelName').value = '';
-      document.getElementById('newChannelBadge').value = '';
-      document.getElementById('newChannelUrl').value = '';
-
-      showToast('تمت إضافة القناة بنجاح ✅');
-      switchTab('home');
-      renderHome();
-    }
-
-    function resetChannels() {
-      channels = [...DEFAULT_CHANNELS];
-      saveState();
-      renderHome();
-      renderFavorites();
-      showToast('تمت استعادة القنوات الافتراضية');
-    }
-
-    // Navigation & Search Events
     function switchTab(tabName) {
       document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
       document.getElementById(`tab-${tabName}`).classList.add('active');
@@ -1468,6 +1351,7 @@
 
       if (tabName === 'favorites') renderFavorites();
       if (tabName === 'home') renderHome();
+      if (tabName === 'settings') renderLockedChannelsList();
     }
 
     document.querySelectorAll('.nav-item').forEach(btn => {
@@ -1490,8 +1374,8 @@
       switchTab('favorites');
     });
 
-    // Initial Render
     renderHome();
+    renderLockedChannelsList();
   </script>
 </body>
 </html>
