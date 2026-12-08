@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ABO FAHAD TV" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <title>ABO FAHAD TV | مشاهدة ممتعة للجميع</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15"></script>
+
+  <style>
+    :root {
+      --bg-black: #080808;
+      --bg-surface: #121214;
+      --bg-card: #18181C;
+      --gold-light: #FCE588;
+      --gold-main: #D4AF37;
+      --gold-dark: #99741D;
+      --gold-gradient: linear-gradient(135deg, #F6E08A 0%, #D4AF37 50%, #9E781E 100%);
+      --gold-text-gradient: linear-gradient(180deg, #FFF3B8 0%, #E0B84C 55%, #A37B1C 100%);
+      --bein-purple: linear-gradient(145deg, #4B1D7A 0%, #240B42 60%, #140526 100%);
+      --thamanyah-dark: linear-gradient(145deg, #1E1F24 0%, #101114 100%);
+      --text-white: #FFFFFF;
+      --text-muted: #9E9EA8;
+      --border-subtle: rgba(212, 175, 55, 0.22);
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 12px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #030303;
+      color: var(--text-white);
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background-color: var(--bg-black);
+      position: relative;
+      padding-bottom: calc(82px + var(--safe-bottom));
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.95);
+      border-left: 1px solid rgba(255, 255, 255, 0.04);
+      border-right: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    /* Header & Gold Rays */
+    .top-header {
+      position: relative;
+      padding: calc(14px + var(--safe-top)) 16px 12px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.25) 0%, rgba(10, 10, 10, 0) 70%),
+        repeating-conic-gradient(from 250deg at 50% -20%, rgba(212, 175, 55, 0.08) 0deg 8deg, transparent 8deg 18deg);
+      overflow: hidden;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-logo-box {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 4px 10px rgba(212, 175, 55, 0.35));
+    }
+
+    .brand-title-wrap {
+      text-align: center;
+      flex: 1;
+    }
+
+    .brand-title {
+      font-family: 'Montserrat', sans-serif;
+      font-style: italic;
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 0.5px;
+      background: var(--gold-text-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+      text-shadow: 0 2px 14px rgba(212, 175, 55, 0.2);
+    }
+
+    .brand-subtitle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-top: 3px;
+    }
+
+    .brand-subtitle::before,
+    .brand-subtitle::after {
+      content: "";
+      height: 1.5px;
+      width: 24px;
+      background: var(--gold-gradient);
+      border-radius: 2px;
+    }
+
+    .header-fav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .header-fav-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Search Bar */
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      background: #1C1C1F;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      padding: 0 18px 0 44px;
+      color: #FFFFFF;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: #8E8E98;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold-main);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #A0A0AA;
+      pointer-events: none;
+    }
+
+    /* Category Pills */
+    .categories-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .categories-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: #18181B;
+      color: #D4D4DC;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-pill.active {
+      background: var(--gold-gradient);
+      color: #0D0D0D;
+      border-color: transparent;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+    }
+
+    /* Hero Promo Banners */
+    .banners-container {
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-banner {
+      position: relative;
+      height: 152px;
+      border-radius: 18px;
+      overflow: hidden;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .hero-banner:active {
+      transform: scale(0.985);
+    }
+
+    .banner-bein {
+      background:
+        radial-gradient(circle at 20% 30%, rgba(139, 92, 246, 0.55), transparent 60%),
+        linear-gradient(125deg, #2D1054 0%, #4E1C8A 50%, #1B0936 100%);
+    }
+
+    .banner-bein::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 82% 50%, rgba(255, 255, 255, 0.16) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .banner-thamanyah {
+      background:
+        linear-gradient(180deg, rgba(12, 14, 18, 0.55) 0%, rgba(10, 12, 14, 0.85) 100%),
+        repeating-linear-gradient(90deg, #16331E 0px, #16331E 18px, #112918 18px, #112918 36px);
+      border-color: rgba(212, 175, 55, 0.25);
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .banner-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .bein-wordmark {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 38px;
+      line-height: 0.9;
+      letter-spacing: -1.5px;
+      color: #FFFFFF;
+    }
+
+    .bein-wordmark span {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-top: 4px;
+      opacity: 0.95;
+    }
+
+    .thamanyah-wordmark {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 34px;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+
+    .thamanyah-wordmark span {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #E2E8F0;
+      margin-top: 2px;
+    }
+
+    .banner-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-gradient);
+      color: #0B0B0B;
+      font-family: 'Montserrat', 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      width: fit-content;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .banner-art {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .banner-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin: 2px 0;
+    }
+
+    .banner-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .banner-dots span.active {
+      background: var(--gold-main);
+      width: 14px;
+      border-radius: 4px;
+    }
+
+    /* Channel Sections */
+    .channel-section {
+      padding: 16px 16px 6px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .section-divider {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.4), rgba(212, 175, 55, 0.05));
+    }
+
+    .more-btn {
+      background: none;
+      border: none;
+      color: var(--gold-light);
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    .channels-grid.expanded {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .channel-card {
+      position: relative;
+      aspect-ratio: 1 / 1.06;
+      border-radius: 14px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+    }
+
+    .channel-card:hover,
+    .channel-card:active {
+      transform: translateY(-2px) scale(0.98);
+      border-color: var(--gold-main);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.22);
+    }
+
+    .channel-card.bein-style {
+      background: var(--bein-purple);
+    }
+
+    .channel-card.thamanyah-style {
+      background: var(--thamanyah-dark);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .channel-card.other-style {
+      background: linear-gradient(145deg, #241D11 0%, #111113 100%);
+      border-color: rgba(212, 175, 55, 0.28);
+    }
+
+    .card-fav-dot {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.45);
+      border: none;
+      color: #888;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    .card-fav-dot.active {
+      color: #FACC15;
+    }
+
+    .card-quality-badge {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8px;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+
+    .card-logo-bein {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 19px;
+      line-height: 0.95;
+      color: #FFFFFF;
+    }
+
+    .card-logo-bein small {
+      display: block;
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      margin-top: 2px;
+      color: #E2D9F3;
+    }
+
+    .card-logo-thamanyah {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 16px;
+      line-height: 1.1;
+      color: #FFFFFF;
+    }
+
+    .card-num-badge {
+      margin-top: 6px;
+      min-width: 34px;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .card-num-badge.gold-4k {
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    .card-num-badge.news {
+      font-size: 9.5px;
+      background: #FFFFFF;
+      color: #2B0F4C;
+    }
+
+    /* Video Player Modal (iOS Safari Native + HLS.js) */
+    .player-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .player-overlay.open {
+      display: flex;
+    }
+
+    .player-box {
+      width: 100%;
+      max-width: 480px;
+      background: #121215;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+
+    .player-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: #18181C;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .player-channel-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #EF4444;
+      box-shadow: 0 0 8px #EF4444;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .player-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .player-close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #FFF;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    video#hlsVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .player-controls-bar {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stream-status-text {
+      font-size: 12px;
+      color: #B4B4BE;
+      line-height: 1.5;
+    }
+
+    .player-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-gold {
+      flex: 1;
+      background: var(--gold-gradient);
+      color: #0B0B0B;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-dark {
+      background: #202026;
+      color: #FFF;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Tab Views (Schedule, About, Settings) */
+    .tab-view {
+      display: none;
+      padding: 12px 16px 24px;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .info-card h3 {
+      color: var(--gold-light);
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .info-card p, .info-card li {
+      color: #CFCFD8;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: #101013;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #FFF;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold-main);
+    }
+
+    .match-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      background: #151518;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 8px;
+    }
+
+    .match-time {
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold-light);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(12, 12, 14, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(212, 175, 55, 0.22);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px calc(8px + var(--safe-bottom));
+      z-index: 900;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: #9A9AA6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 1;
+      transition: color 0.2s ease;
+    }
+
+    .nav-item.active {
+      color: var(--gold-light);
+    }
+
+    .nav-item svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: #8E8E98;
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: var(--gold-gradient);
+      color: #090909;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 10px 20px;
+      border-radius: 99px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      z-index: 2000;
+      transition: transform 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="top-header">
+      <div class="brand-row">
+        <div class="brand-logo-box" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="goldGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF2B2"/>
+                <stop offset="50%" stop-color="#D4AF37"/>
+                <stop offset="100%" stop-color="#8C6614"/>
+              </linearGradient>
+            </defs>
+            <path d="M22 10L32 20L42 10" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="10" y="20" width="44" height="32" rx="9" stroke="url(#goldGrad)" stroke-width="4.5"/>
+            <path d="M27 29L41 36L27 43V29Z" fill="url(#goldGrad)"/>
+          </svg>
+        </div>
+
+        <div class="brand-title-wrap">
+          <h1 class="brand-title">ABO FAHAD TV</h1>
+          <div class="brand-subtitle">مشاهدة ممتعة للجميع</div>
+        </div>
+
+        <button class="header-fav-btn" id="quickFavBtn" title="المفضلة">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" class="search-input" placeholder="البحث عن قناة..." autocomplete="off" />
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
+    </header>
+
+    <!-- HOME TAB -->
+    <main id="tab-home" class="tab-view active" style="padding: 0;">
+      <div class="categories-bar" id="categoryBar">
+        <button class="cat-pill active" data-cat="all">الكل</button>
+        <button class="cat-pill" data-cat="bein">beIN SPORTS</button>
+        <button class="cat-pill" data-cat="thamanyah">THAMANYAH</button>
+        <button class="cat-pill" data-cat="other">رياضة أخرى</button>
+      </div>
+
+      <div class="banners-container" id="bannersContainer">
+        <!-- beIN Banner -->
+        <div class="hero-banner banner-bein" onclick="filterByCategory('bein')">
+          <div class="banner-content">
+            <div class="banner-left">
+              <div class="bein-wordmark">beIN<span>SPORTS</span></div>
+              <div class="banner-cta">beIN SPORTS ◀</div>
+            </div>
+            <div class="banner-art">
+              <svg width="92" height="110" viewBox="0 0 100 120" fill="none">
+                <defs>
+                  <linearGradient id="trophyGrad" x1="15" y1="10" x2="85" y2="110" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="45%" stop-color="#CBD5E1"/>
+                    <stop offset="100%" stop-color="#64748B"/>
+                  </linearGradient>
+                </defs>
+                <path d="M28 22H72L66 64C64 76 56 82 50 82C44 82 36 76 34 64L28 22Z" fill="url(#trophyGrad)"/>
+                <path d="M28 28C14 28 10 46 24 56" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round"/>
+                <path d="M72 28C86 28 90 46 76 56" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round"/>
+                <rect x="44" y="80" width="12" height="18" fill="#94A3B8"/>
+                <rect x="32" y="98" width="36" height="10" rx="3" fill="#CBD5E1"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="banner-dots">
+          <span class="active"></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <!-- Thamanyah Banner -->
+        <div class="hero-banner banner-thamanyah" onclick="filterByCategory('thamanyah')">
+          <div class="banner-content">
+            <div class="banner-left">
+              <div class="thamanyah-wordmark">ثمانية<span>thamanyah</span></div>
+              <div class="banner-cta">THAMANYAH ◀</div>
+            </div>
+            <div class="banner-art">
+              <svg width="96" height="96" viewBox="0 0 100 100" fill="none">
+                <path d="M50 12C54 44 68 68 88 84C68 78 56 76 50 82C44 76 32 78 12 84C32 68 46 44 50 12Z" fill="#FFFFFF"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Sections Container -->
+      <div id="sectionsWrapper"></div>
+    </main>
+
+    <!-- FAVORITES TAB -->
+    <section id="tab-favorites" class="tab-view">
+      <div class="section-header">
+        <h2 class="section-title">القنوات المفضلة ⭐</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div id="favoritesGrid" class="channels-grid expanded"></div>
+    </section>
+
+    <!-- SCHEDULE TAB -->
+    <section id="tab-schedule" class="tab-view">
+      <div class="section-header">
+        <h2 class="section-title">جدول البث والمباريات</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="info-card">
+        <div class="match-row">
+          <div>
+            <div style="font-weight:800; font-size:14px;">نهائي البطولة القارية (بث تجريبي 4K)</div>
+            <div style="font-size:12px; color:#9E9EA8;">قناة ثمانية 4K • تعليق عربي</div>
+          </div>
+          <span class="match-time">21:00</span>
+        </div>
+        <div class="match-row">
+          <div>
+            <div style="font-weight:800; font-size:14px;">الأستوديو التحليلي الرياضي</div>
+            <div style="font-size:12px; color:#9E9EA8;">beIN SPORTS NEWS • بث مفتوح</div>
+          </div>
+          <span class="match-time">مباشر</span>
+        </div>
+        <div class="match-row">
+          <div>
+            <div style="font-weight:800; font-size:14px;">ملخص الجولة الرياضية</div>
+            <div style="font-size:12px; color:#9E9EA8;">قناة ثمانية 1 • جودة عالية</div>
+          </div>
+          <span class="match-time">23:30</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT TAB -->
+    <section id="tab-about" class="tab-view">
+      <div class="info-card">
+        <h3>حول تطبيق ABO FAHAD TV</h3>
+        <p>منصة ويب رياضية خفيفة مصممة بواجهة سوداء وذهبية فاخرة، تعمل مباشرة عبر متصفح سفاري في الآيفون والأندرويد والكمبيوتر دون الحاجة إلى رسيفر.</p>
+      </div>
+      <div class="info-card">
+        <h3>التثبيت على شاشة الآيفون (iOS)</h3>
+        <ul style="padding-right: 18px;">
+          <li>افتح رابط الموقع عبر متصفح <strong>Safari</strong> في الآيفون.</li>
+          <li>اضغط على زر <strong>المشاركة (Share)</strong> في أسفل الشاشة.</li>
+          <li>اختر <strong>إضافة إلى الصفحة الرئيسية (Add to Home Screen)</strong> ليعمل كتطبيق مستقل.</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>تنويه البث القانوني</h3>
+        <p>هذا التطبيق عبارة عن مشغل وسائط وواجهة عرض تدعم صيغ HLS (.m3u8) بدقة تصل إلى 4K. القنوات المدمجة حالياً تستخدم روابط بث تجريبية ومفتوحة قانونياً، ويمكنك إضافة روابطك الرسمية الخاصة من تبويب <strong>الإعدادات</strong>.</p>
+      </div>
+    </section>
+
+    <!-- SETTINGS TAB -->
+    <section id="tab-settings" class="tab-view">
+      <div class="info-card">
+        <h3>إضافة أو تحديث رابط بث قناة (.m3u8)</h3>
+        <p style="margin-bottom:12px;">أضف روابط البث القانونية والمجانية بصيغة HLS (.m3u8) لتشغيلها مباشرة على مشغل الآيفون:</p>
+
+        <div class="form-group">
+          <label>اسم القناة</label>
+          <input type="text" id="newChannelName" class="form-control" placeholder="مثال: ثمانية 4K أو قناة رياضية" />
+        </div>
+
+        <div class="form-group">
+          <label>الرقم أو الشارة المختصرة</label>
+          <input type="text" id="newChannelBadge" class="form-control" placeholder="مثال: 4K أو 1 أو HD" />
+        </div>
+
+        <div class="form-group">
+          <label>القسم</label>
+          <select id="newChannelGroup" class="form-control">
+            <option value="thamanyah">قنوات THAMANYAH (ثمانية)</option>
+            <option value="bein">قنوات beIN SPORTS</option>
+            <option value="other">رياضة أخرى</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>رابط البث المباشر (m3u8 / mp4)</label>
+          <input type="url" id="newChannelUrl" class="form-control" placeholder="https://example.com/stream.m3u8" dir="ltr" />
+        </div>
+
+        <button class="btn-gold" style="width:100%;" onclick="addCustomChannel()">حفظ وإضافة القناة</button>
+      </div>
+
+      <div class="info-card">
+        <h3>إدارة البيانات</h3>
+        <p style="margin-bottom:10px;">يتم حفظ قنواتك المضافة والمفضلة محلياً في متصفح جهازك.</p>
+        <button class="btn-dark" style="width:100%;" onclick="resetChannels()">استعادة القائمة الافتراضية</button>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+        </svg>
+        <span>الرئيسية</span>
+      </button>
+      <button class="nav-item" data-tab="favorites">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="6" width="18" height="14" rx="3"/>
+          <path d="M8 3l4 3 4-3"/>
+        </svg>
+        <span>المفضلة</span>
+      </button>
+      <button class="nav-item" data-tab="schedule">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <span>الجدول</span>
+      </button>
+      <button class="nav-item" data-tab="about">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+          <path d="M4 22h16"/>
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+        </svg>
+        <span>حول التطبيق</span>
+      </button>
+      <button class="nav-item" data-tab="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span>الإعدادات</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Video Player Modal -->
+  <div class="player-overlay" id="playerOverlay">
+    <div class="player-box">
+      <div class="player-top-bar">
+        <div class="player-channel-info">
+          <span class="live-dot"></span>
+          <span class="player-title" id="playerChannelTitle">اسم القناة</span>
+        </div>
+        <button class="player-close-btn" onclick="closePlayer()" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="video-wrapper">
+        <video id="hlsVideo" controls playsinline webkit-playsinline autoplay></video>
+      </div>
+
+      <div class="player-controls-bar">
+        <div class="stream-status-text" id="streamStatusText">جاري الاتصال بالبث المباشر...</div>
+        <div class="player-actions">
+          <button class="btn-gold" id="playerFavToggleBtn" onclick="toggleCurrentPlayerFav()">⭐ إضافة للمفضلة</button>
+          <button class="btn-dark" onclick="enablePiP()">صورة داخل صورة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    // Default Legal & Open Test HLS Streams (4K & HD Demo Streams)
+    const DEFAULT_CHANNELS = [
+      {
+        id: 'bein-1',
+        name: 'beIN SPORTS 1',
+        brand: 'beIN',
+        subBrand: 'SPORTS',
+        badge: '1',
+        quality: '4K',
+        group: 'bein',
+        streamUrl: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
+        note: 'رابط بث تجريبي مفتوح (HLS). يمكنك استبداله برابطك الرسمي من الإعدادات.'
+      },
+      {
+        id: 'bein-2',
+        name: 'beIN SPORTS 2',
+        brand: 'beIN',
+        subBrand: 'SPORTS',
+        badge: '2',
+        quality: 'FHD',
+        group: 'bein',
+        streamUrl: 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8',
+        note: 'رابط بث تجريبي متوافق مع مشغل Apple iOS Safari.'
+      },
+      {
+        id: 'bein-3',
+        name: 'beIN SPORTS 3',
+        brand: 'beIN',
+        subBrand: 'SPORTS',
+        badge: '3',
+        quality: 'FHD',
+        group: 'bein',
+        streamUrl: 'https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8',
+        note: 'رابط بث مباشر تجريبي مفتوح (Akamai Live Test).'
+      },
+      {
+        id: 'bein-news',
+        name: 'beIN SPORTS NEWS',
+        brand: 'beIN',
+        subBrand: 'SPORTS',
+        badge: 'NEWS',
+        quality: 'HD',
+        group: 'bein',
+        streamUrl: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
+        note: 'بث تجريبي مفتوح للقناة الإخبارية.'
+      },
+      {
+        id: 'thamanyah-1',
+        name: 'ثمانية 1',
+        brand: 'ثمانية',
+        subBrand: '',
+        badge: '1',
+        quality: 'FHD',
+        group: 'thamanyah',
+        streamUrl: 'https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8',
+        note: 'بث تجريبي مفتوح متوافق مع أجهزة الآيفون.'
+      },
+      {
+        id: 'thamanyah-2',
+        name: 'ثمانية 2',
+        brand: 'ثمانية',
+        subBrand: '',
+        badge: '2',
+        quality: 'FHD',
+        group: 'thamanyah',
+        streamUrl: 'https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8',
+        note: 'بث تجريبي مباشر مفتوح.'
+      },
+      {
+        id: 'thamanyah-3',
+        name: 'ثمانية 3',
+        brand: 'ثمانية',
+        subBrand: '',
+        badge: '3',
+        quality: 'HD',
+        group: 'thamanyah',
+        streamUrl: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
+        note: 'بث تجريبي مفتوح.'
+      },
+      {
+        id: 'thamanyah-4k',
+        name: 'ثمانية 4K',
+        brand: 'ثمانية',
+        subBrand: '',
+        badge: '4K',
+        quality: '4K',
+        group: 'thamanyah',
+        streamUrl: 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8',
+        note: 'بث تجريبي فائق الجودة متوافق مع Apple HLS.'
+      },
+      {
+        id: 'other-1',
+        name: 'القناة الرياضية 1',
+        brand: 'رياضة',
+        subBrand: 'LIVE',
+        badge: 'HD',
+        quality: 'HD',
+        group: 'other',
+        streamUrl: 'https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8',
+        note: 'بث رياضي تجريبي مفتوح.'
+      }
+    ];
+
+    let channels = JSON.parse(localStorage.getItem('abofahad_channels')) || [...DEFAULT_CHANNELS];
+    let favorites = JSON.parse(localStorage.getItem('abofahad_favorites')) || ['thamanyah-4k', 'bein-1'];
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let expandedGroups = {};
+    let currentPlayingChannel = null;
+    let hlsInstance = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function saveState() {
+      localStorage.setItem('abofahad_channels', JSON.stringify(channels));
+      localStorage.setItem('abofahad_favorites', JSON.stringify(favorites));
+    }
+
+    function toggleFavorite(id, event) {
+      if (event) event.stopPropagation();
+      const idx = favorites.indexOf(id);
+      if (idx > -1) {
+        favorites.splice(idx, 1);
+        showToast('تمت الإزالة من المفضلة');
+      } else {
+        favorites.push(id);
+        showToast('تمت الإضافة إلى المفضلة ⭐');
+      }
+      saveState();
+      renderHome();
+      renderFavorites();
+      updatePlayerFavButton();
+    }
+
+    function createChannelCardHTML(ch) {
+      const isFav = favorites.includes(ch.id);
+      const styleClass = ch.group === 'bein' ? 'bein-style' : (ch.group === 'thamanyah' ? 'thamanyah-style' : 'other-style');
+      const badgeClass = ch.badge === '4K' ? 'gold-4k' : (ch.badge === 'NEWS' ? 'news' : '');
+
+      const logoHTML = ch.group === 'bein'
+        ? `<div class="card-logo-bein">beIN<small>SPORTS</small></div>`
+        : `<div class="card-logo-thamanyah">${ch.brand}</div>`;
+
+      return `
+        <div class="channel-card ${styleClass}" onclick="openPlayer('${ch.id}')">
+          <button class="card-fav-dot ${isFav ? 'active' : ''}" onclick="toggleFavorite('${ch.id}', event)" title="مفضلة">★</button>
+          <span class="card-quality-badge">${ch.quality || 'HD'}</span>
+          ${logoHTML}
+          <div class="card-num-badge ${badgeClass}">${ch.badge}</div>
+        </div>
+      `;
+    }
+
+    function renderHome() {
+      const wrapper = document.getElementById('sectionsWrapper');
+      const banners = document.getElementById('bannersContainer');
+      const q = searchQuery.trim().toLowerCase();
+
+      banners.style.display = (q.length > 0 || activeCategory !== 'all') ? 'none' : 'flex';
+
+      const groups = [
+        { key: 'bein', title: 'قنوات beIN SPORTS' },
+        { key: 'thamanyah', title: 'قنوات THAMANYAH' },
+        { key: 'other', title: 'قنوات رياضية أخرى' }
+      ];
+
+      let html = '';
+      groups.forEach(g => {
+        if (activeCategory !== 'all' && activeCategory !== g.key) return;
+
+        let items = channels.filter(c => c.group === g.key);
+        if (q) {
+          items = items.filter(c =>
+            c.name.toLowerCase().includes(q) ||
+            c.brand.toLowerCase().includes(q) ||
+            c.badge.toLowerCase().includes(q)
+          );
+        }
+
+        if (items.length === 0) return;
+
+        const isExpanded = !!expandedGroups[g.key] || activeCategory !== 'all' || q.length > 0;
+        const visibleItems = isExpanded ? items : items.slice(0, 4);
+
+        html += `
+          <section class="channel-section">
+            <div class="section-header">
+              <h2 class="section-title">${g.title}</h2>
+              <div class="section-divider"></div>
+              <button class="more-btn" onclick="toggleGroupExpand('${g.key}')">
+                ${isExpanded && items.length > 4 ? 'أقل ↑' : 'المزيد ←'}
+              </button>
+            </div>
+            <div class="channels-grid ${isExpanded && items.length <= 3 ? 'expanded' : ''}">
+              ${visibleItems.map(createChannelCardHTML).join('')}
+            </div>
+          </section>
+        `;
+      });
+
+      if (!html) {
+        html = `<div class="empty-state">لا توجد قنوات مطابقة لبحثك "${searchQuery}"</div>`;
+      }
+
+      wrapper.innerHTML = html;
+    }
+
+    function renderFavorites() {
+      const grid = document.getElementById('favoritesGrid');
+      const favChannels = channels.filter(c => favorites.includes(c.id));
+      if (favChannels.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">لا توجد قنوات في المفضلة حالياً. اضغط على ★ في أي قناة لإضافتها.</div>`;
+        return;
+      }
+      grid.innerHTML = favChannels.map(createChannelCardHTML).join('');
+    }
+
+    function toggleGroupExpand(key) {
+      expandedGroups[key] = !expandedGroups[key];
+      renderHome();
+    }
+
+    function filterByCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderHome();
+    }
+
+    // Video Player Logic (iOS Native HLS + hls.js fallback)
+    function openPlayer(channelId) {
+      const ch = channels.find(c => c.id === channelId);
+      if (!ch) return;
+
+      currentPlayingChannel = ch;
+      const overlay = document.getElementById('playerOverlay');
+      const video = document.getElementById('hlsVideo');
+      const titleEl = document.getElementById('playerChannelTitle');
+      const statusEl = document.getElementById('streamStatusText');
+
+      titleEl.textContent = `${ch.name} (${ch.quality || 'HD'})`;
+      statusEl.textContent = ch.note || 'جاري تحميل البث المباشر...';
+      updatePlayerFavButton();
+      overlay.classList.add('open');
+
+      if (hlsInstance) {
+        hlsInstance.destroy();
+        hlsInstance = null;
+      }
+
+      const url = ch.streamUrl;
+
+      // Native HLS support (iPhone / iPad Safari)
+      if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        video.src = url;
+        video.addEventListener('loadedmetadata', () => {
+          video.play().catch(() => {});
+        }, { once: true });
+      } else if (window.Hls && Hls.isSupported()) {
+        hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
+        hlsInstance.loadSource(url);
+        hlsInstance.attachMedia(video);
+        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+          video.play().catch(() => {});
+        });
+        hlsInstance.on(Hls.Events.ERROR, (event, data) => {
+          if (data.fatal) {
+            statusEl.textContent = 'تعذر تشغيل الرابط الحالي. تأكد من صلاحية رابط m3u8 من الإعدادات.';
+          }
+        });
+      } else {
+        video.src = url;
+        video.play().catch(() => {});
+      }
+    }
+
+    function closePlayer() {
+      const overlay = document.getElementById('playerOverlay');
+      const video = document.getElementById('hlsVideo');
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      if (hlsInstance) {
+        hlsInstance.destroy();
+        hlsInstance = null;
+      }
+      overlay.classList.remove('open');
+      currentPlayingChannel = null;
+    }
+
+    function updatePlayerFavButton() {
+      if (!currentPlayingChannel) return;
+      const btn = document.getElementById('playerFavToggleBtn');
+      const isFav = favorites.includes(currentPlayingChannel.id);
+      btn.textContent = isFav ? '★ في المفضلة' : '⭐ إضافة للمفضلة';
+    }
+
+    function toggleCurrentPlayerFav() {
+      if (!currentPlayingChannel) return;
+      toggleFavorite(currentPlayingChannel.id);
+    }
+
+    async function enablePiP() {
+      const video = document.getElementById('hlsVideo');
+      try {
+        if (document.pictureInPictureElement) {
+          await document.exitPictureInPicture();
+        } else if (video.requestPictureInPicture) {
+          await video.requestPictureInPicture();
+        } else if (video.webkitSetPresentationMode) {
+          video.webkitSetPresentationMode('picture-in-picture');
+        } else {
+          showToast('وضع صورة داخل صورة غير مدعوم حالياً');
+        }
+      } catch (e) {
+        showToast('ابدأ تشغيل الفيديو أولاً لتفعيل الصورة المصغرة');
+      }
+    }
+
+    // Add Custom Channel
+    function addCustomChannel() {
+      const name = document.getElementById('newChannelName').value.trim();
+      const badge = document.getElementById('newChannelBadge').value.trim() || 'HD';
+      const group = document.getElementById('newChannelGroup').value;
+      const streamUrl = document.getElementById('newChannelUrl').value.trim();
+
+      if (!name || !streamUrl) {
+        showToast('يرجى إدخال اسم القناة ورابط البث');
+        return;
+      }
+
+      const newCh = {
+        id: 'custom-' + Date.now(),
+        name,
+        brand: group === 'bein' ? 'beIN' : name,
+        subBrand: group === 'bein' ? 'SPORTS' : '',
+        badge: badge.toUpperCase(),
+        quality: badge.toUpperCase().includes('4K') ? '4K' : 'FHD',
+        group,
+        streamUrl,
+        note: 'رابط بث مخصص تمت إضافته عبر الإعدادات.'
+      };
+
+      channels.unshift(newCh);
+      saveState();
+
+      document.getElementById('newChannelName').value = '';
+      document.getElementById('newChannelBadge').value = '';
+      document.getElementById('newChannelUrl').value = '';
+
+      showToast('تمت إضافة القناة بنجاح ✅');
+      switchTab('home');
+      renderHome();
+    }
+
+    function resetChannels() {
+      channels = [...DEFAULT_CHANNELS];
+      saveState();
+      renderHome();
+      renderFavorites();
+      showToast('تمت استعادة القنوات الافتراضية');
+    }
+
+    // Navigation & Search Events
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+      document.getElementById(`tab-${tabName}`).classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+
+      if (tabName === 'favorites') renderFavorites();
+      if (tabName === 'home') renderHome();
+    }
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('.cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => filterByCategory(btn.dataset.cat));
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      if (!document.getElementById('tab-home').classList.contains('active')) {
+        switchTab('home');
+      }
+      renderHome();
+    });
+
+    document.getElementById('quickFavBtn').addEventListener('click', () => {
+      switchTab('favorites');
+    });
+
+    // Initial Render
+    renderHome();
+  </script>
+</body>
+</html>
