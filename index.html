@@ -607,7 +607,7 @@
       border-color: var(--gold-main);
     }
 
-    /* Settings & Forms */
+    /* Settings & Copyright Card */
     .info-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -636,14 +636,23 @@
       gap: 8px;
     }
 
-    .form-group { margin-bottom: 10px; }
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gold-light);
-      margin-bottom: 4px;
+    .copyright-card {
+      background: linear-gradient(145deg, #1B170D 0%, #111114 100%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 15px;
+      padding: 18px 14px;
+      margin: 12px 16px;
+      text-align: center;
     }
+
+    .copyright-text {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 0.3px;
+    }
+
+    .form-group { margin-bottom: 10px; }
 
     .form-control {
       width: 100%;
@@ -869,39 +878,9 @@
         </div>
       </div>
 
-      <!-- Manual Add Item -->
-      <div class="info-card">
-        <h3>➕ إضافة محتوى يدوياً</h3>
-        <div class="form-group">
-          <label>نوع المحتوى</label>
-          <select id="addType" class="form-control" onchange="toggleAddFormFields()">
-            <option value="live">قناة بث مباشر</option>
-            <option value="movie">فيلم (Movie)</option>
-            <option value="series">مسلسل (حلقة)</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label>الاسم / العنوان</label>
-          <input type="text" id="addTitle" class="form-control" placeholder="أدخل اسم القناة أو الفيلم" />
-        </div>
-
-        <div class="form-group">
-          <label>اسم الباقة / التصنيف</label>
-          <input type="text" id="addGroupName" class="form-control" placeholder="مثال: قنوات رياضية أو أفلام عربية" />
-        </div>
-
-        <div class="form-group" id="posterFieldWrap" style="display:none;">
-          <label>رابط صورة البوستر / الشعار (اختياري)</label>
-          <input type="url" id="addPoster" class="form-control" placeholder="https://..." dir="ltr" />
-        </div>
-
-        <div class="form-group">
-          <label>رابط البث / الفيديو (m3u8 / mp4)</label>
-          <input type="url" id="addStreamUrl" class="form-control" placeholder="https://..." dir="ltr" />
-        </div>
-
-        <button class="btn-gold" style="width:100%;" onclick="addManualItem()">حفظ وإضافة</button>
+      <!-- Design Credits Card -->
+      <div class="copyright-card">
+        <div class="copyright-text">حقوق التصميم : ابو فهد 0554727575</div>
       </div>
     </section>
 
@@ -993,7 +972,6 @@
   <div class="toast" id="toastMsg"></div>
 
   <script>
-    // Clean empty arrays by default (No hardcoded beIN / Thamanyah / Other channels)
     let channels = JSON.parse(localStorage.getItem('abofahad_iptv_channels')) || [];
     let movies = JSON.parse(localStorage.getItem('abofahad_iptv_movies')) || [];
     let series = JSON.parse(localStorage.getItem('abofahad_iptv_series')) || [];
@@ -1026,7 +1004,7 @@
           localStorage.removeItem('abofahad_iptv_imported_meta');
         }
       } catch (e) {
-        console.warn('Storage quota exceeded, saving trimmed list:', e);
+        console.warn('Storage quota exceeded:', e);
         showToast('تنبيه: القائمة كبيرة جداً، تم حفظ الجزء الأساسي');
       }
       updateCounters();
@@ -1078,7 +1056,6 @@
       setTimeout(() => t.classList.remove('show'), 2500);
     }
 
-    // Build Dynamic Category Pills from Subscription Groups
     function renderCategoryPills(containerId, items, activeValue, onSelectFnName) {
       const container = document.getElementById(containerId);
       if (!items.length) {
@@ -1132,7 +1109,6 @@
       renderSeries();
     }
 
-    // Render Live Channels
     function createChannelCard(ch) {
       const isFav = favorites.includes(ch.id);
       const logoHTML = ch.logo
@@ -1177,7 +1153,6 @@
       loadMoreWrap.style.display = list.length > liveRenderLimit ? 'block' : 'none';
     }
 
-    // Render Movies & Series Posters
     function createVodCard(item, type) {
       const posterHTML = item.poster
         ? `<img src="${item.poster}" class="vod-poster-img" loading="lazy" onerror="this.style.display='none'" alt="${item.title}" />`
@@ -1262,7 +1237,6 @@
       vodGrid.innerHTML = vodHtml || `<div class="empty-state">لا توجد أفلام أو مسلسلات مفضلة</div>`;
     }
 
-    // Series Episodes Modal
     function openSeriesModal(seriesId) {
       const item = series.find(s => s.id === seriesId);
       if (!item) return;
@@ -1299,7 +1273,6 @@
       startVideoStream(`${s.title} - ${ep.title}`, ep.streamUrl, s.id);
     }
 
-    // Video Player Logic
     function playMedia(id, type) {
       if (type === 'live') {
         const ch = channels.find(c => c.id === id);
@@ -1395,7 +1368,6 @@
       } catch (e) { showToast('ابدأ التشغيل أولاً'); }
     }
 
-    // Smart M3U Parser (Groups Live Channels, Movies, and Series by subscription package)
     function parseAndLoadM3U(m3uText, sourceName = 'اشتراك M3U') {
       const lines = m3uText.split(/\r?\n/);
       let currentMeta = null;
@@ -1433,7 +1405,6 @@
               streamUrl: url
             });
           } else if (isSeries) {
-            // Group episodes under the same series title if formatted like "Series Name S01 E01"
             const baseTitle = currentMeta.name.replace(/\s*S\d+\s*E\d+.*$/i, '').trim() || currentMeta.name;
             if (seriesMap.has(baseTitle)) {
               seriesMap.get(baseTitle).episodes.push({
@@ -1526,59 +1497,6 @@
       reader.readAsText(file);
     }
 
-    // Manual Add
-    function toggleAddFormFields() {
-      const type = document.getElementById('addType').value;
-      document.getElementById('posterFieldWrap').style.display = type === 'live' ? 'none' : 'block';
-    }
-
-    function addManualItem() {
-      const type = document.getElementById('addType').value;
-      const title = document.getElementById('addTitle').value.trim();
-      const groupName = document.getElementById('addGroupName').value.trim() || 'مضاف يدوياً';
-      const poster = document.getElementById('addPoster').value.trim();
-      const streamUrl = document.getElementById('addStreamUrl').value.trim();
-
-      if (!title) return showToast('يرجى إدخال الاسم');
-
-      if (type === 'live') {
-        channels.unshift({
-          id: 'ch-' + Date.now(),
-          name: title,
-          group: groupName,
-          logo: poster,
-          streamUrl
-        });
-      } else if (type === 'movie') {
-        movies.unshift({
-          id: 'mov-' + Date.now(),
-          title,
-          group: groupName,
-          rating: '8.5',
-          poster,
-          streamUrl
-        });
-      } else {
-        series.unshift({
-          id: 'ser-' + Date.now(),
-          title,
-          group: groupName,
-          rating: '8.8',
-          poster,
-          episodes: [{ num: 1, title: 'الحلقة 1', streamUrl }]
-        });
-      }
-
-      document.getElementById('addTitle').value = '';
-      document.getElementById('addGroupName').value = '';
-      document.getElementById('addPoster').value = '';
-      document.getElementById('addStreamUrl').value = '';
-      saveStorage();
-      renderAll();
-      showToast('تمت الإضافة وحفظها ✅');
-    }
-
-    // Navigation & Search
     function switchTab(tab) {
       activeTab = tab;
       document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
