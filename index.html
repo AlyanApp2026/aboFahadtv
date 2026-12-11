@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="ABO FAHAD TV" />
-  <meta name="theme-color" content="#0A0A0A" />
-  <title>ABO FAHAD TV | مشاهدة ممتعة للجميع</title>
+  <meta name="apple-mobile-web-app-title" content="ABO FAHAD IPTV" />
+  <meta name="theme-color" content="#080808" />
+  <title>ABO FAHAD IPTV | قنوات • أفلام • مسلسلات</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,8 +17,8 @@
   <style>
     :root {
       --bg-black: #080808;
-      --bg-surface: #121214;
-      --bg-card: #18181C;
+      --bg-surface: #111114;
+      --bg-card: #18181D;
       --gold-light: #FCE588;
       --gold-main: #D4AF37;
       --gold-dark: #99741D;
@@ -28,8 +28,8 @@
       --thamanyah-dark: linear-gradient(145deg, #1E1F24 0%, #101114 100%);
       --text-white: #FFFFFF;
       --text-muted: #9E9EA8;
-      --border-subtle: rgba(212, 175, 55, 0.22);
-      --safe-top: max(env(safe-area-inset-top, 20px), 24px);
+      --border-subtle: rgba(212, 175, 55, 0.24);
+      --safe-top: max(env(safe-area-inset-top, 18px), 20px);
       --safe-bottom: env(safe-area-inset-bottom, 12px);
     }
 
@@ -52,23 +52,24 @@
 
     .app-shell {
       width: 100%;
-      max-width: 480px;
+      max-width: 520px;
       min-height: 100vh;
       background-color: var(--bg-black);
       position: relative;
-      padding-bottom: calc(82px + var(--safe-bottom));
+      padding-bottom: calc(84px + var(--safe-bottom));
       box-shadow: 0 0 60px rgba(0, 0, 0, 0.95);
       border-left: 1px solid rgba(255, 255, 255, 0.04);
       border-right: 1px solid rgba(255, 255, 255, 0.04);
     }
 
+    /* Header */
     .top-header {
       position: relative;
-      padding: calc(18px + var(--safe-top)) 16px 12px;
+      padding: calc(14px + var(--safe-top)) 16px 12px;
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.25) 0%, rgba(10, 10, 10, 0) 70%),
-        repeating-conic-gradient(from 250deg at 50% -20%, rgba(212, 175, 55, 0.08) 0deg 8deg, transparent 8deg 18deg);
-      overflow: hidden;
+        radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.22) 0%, rgba(10, 10, 10, 0) 70%),
+        repeating-conic-gradient(from 250deg at 50% -20%, rgba(212, 175, 55, 0.07) 0deg 8deg, transparent 8deg 18deg);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.14);
     }
 
     .brand-row {
@@ -76,12 +77,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .brand-logo-box {
-      width: 50px;
-      height: 50px;
+      width: 44px;
+      height: 44px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -98,7 +99,7 @@
       font-family: 'Montserrat', sans-serif;
       font-style: italic;
       font-weight: 900;
-      font-size: 21px;
+      font-size: 20px;
       letter-spacing: 0.5px;
       background: var(--gold-text-gradient);
       -webkit-background-clip: text;
@@ -111,39 +112,31 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--gold-light);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
-    .brand-subtitle::before,
-    .brand-subtitle::after {
-      content: "";
-      height: 1.5px;
-      width: 24px;
-      background: var(--gold-gradient);
-      border-radius: 2px;
+    .header-actions {
+      display: flex;
+      gap: 6px;
     }
 
-    .header-fav-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(212, 175, 55, 0.35);
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.3);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--gold-light);
       cursor: pointer;
-      transition: transform 0.15s ease;
     }
 
-    .header-fav-btn:active {
-      transform: scale(0.92);
-    }
-
+    /* Search */
     .search-box {
       position: relative;
       width: 100%;
@@ -151,61 +144,52 @@
 
     .search-input {
       width: 100%;
-      height: 44px;
-      background: #1C1C1F;
+      height: 42px;
+      background: #1A1A1E;
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 22px;
-      padding: 0 18px 0 44px;
+      border-radius: 21px;
+      padding: 0 16px 0 42px;
       color: #FFFFFF;
       font-family: 'Cairo', sans-serif;
-      font-size: 14px;
+      font-size: 13px;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .search-input::placeholder {
-      color: #8E8E98;
     }
 
     .search-input:focus {
       border-color: var(--gold-main);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
     }
 
     .search-icon {
       position: absolute;
-      left: 15px;
+      left: 14px;
       top: 50%;
       transform: translateY(-50%);
       color: #A0A0AA;
       pointer-events: none;
     }
 
+    /* Sub-Categories Bar */
     .categories-bar {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 16px 14px;
+      padding: 12px 16px 10px;
       overflow-x: auto;
       scrollbar-width: none;
     }
-
-    .categories-bar::-webkit-scrollbar {
-      display: none;
-    }
+    .categories-bar::-webkit-scrollbar { display: none; }
 
     .cat-pill {
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      background: #18181B;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #17171B;
       color: #D4D4DC;
       font-family: 'Cairo', sans-serif;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 7px 16px;
-      border-radius: 12px;
+      padding: 6px 14px;
+      border-radius: 10px;
       white-space: nowrap;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .cat-pill.active {
@@ -213,164 +197,59 @@
       color: #0D0D0D;
       border-color: transparent;
       font-weight: 800;
-      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
     }
 
-    .banners-container {
-      padding: 0 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .hero-banner {
-      position: relative;
-      height: 152px;
-      border-radius: 18px;
-      overflow: hidden;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      cursor: pointer;
-      transition: transform 0.2s ease;
-    }
-
-    .hero-banner:active {
-      transform: scale(0.985);
-    }
-
-    .banner-bein {
-      background:
-        radial-gradient(circle at 20% 30%, rgba(139, 92, 246, 0.55), transparent 60%),
-        linear-gradient(125deg, #2D1054 0%, #4E1C8A 50%, #1B0936 100%);
-    }
-
-    .banner-bein::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 82% 50%, rgba(255, 255, 255, 0.16) 0%, transparent 55%);
-      pointer-events: none;
-    }
-
-    .banner-thamanyah {
-      background:
-        linear-gradient(180deg, rgba(12, 14, 18, 0.55) 0%, rgba(10, 12, 14, 0.85) 100%),
-        repeating-linear-gradient(90deg, #16331E 0px, #16331E 18px, #112918 18px, #112918 36px);
-      border-color: rgba(212, 175, 55, 0.25);
-    }
-
-    .banner-content {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 100%;
-    }
-
-    .banner-left {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      height: 100%;
-    }
-
-    .bein-wordmark {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 38px;
-      line-height: 0.9;
-      letter-spacing: -1.5px;
-      color: #FFFFFF;
-    }
-
-    .bein-wordmark span {
-      display: block;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      margin-top: 4px;
-      opacity: 0.95;
-    }
-
-    .thamanyah-wordmark {
-      font-family: 'Cairo', sans-serif;
-      font-weight: 900;
-      font-size: 34px;
-      line-height: 1;
-      color: #FFFFFF;
-    }
-
-    .thamanyah-wordmark span {
-      display: block;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      color: #E2E8F0;
-      margin-top: 2px;
-    }
-
-    .banner-cta {
-      display: inline-flex;
-      align-items: center;
+    /* IBO Style Quick Portal Cards on Live Tab */
+    .portal-stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      background: var(--gold-gradient);
-      color: #0B0B0B;
-      font-family: 'Montserrat', 'Cairo', sans-serif;
+      padding: 4px 16px 12px;
+    }
+
+    .portal-stat-card {
+      background: linear-gradient(145deg, #19191E, #101013);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .portal-stat-card:active { transform: scale(0.96); }
+
+    .portal-stat-icon {
+      font-size: 20px;
+      margin-bottom: 2px;
+    }
+
+    .portal-stat-title {
+      font-size: 12px;
       font-weight: 800;
-      font-size: 13px;
-      padding: 6px 14px;
-      border-radius: 20px;
-      width: fit-content;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      color: var(--gold-light);
     }
 
-    .banner-art {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .portal-stat-count {
+      font-size: 10px;
+      color: var(--text-muted);
     }
 
-    .banner-dots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin: 2px 0;
-    }
-
-    .banner-dots span {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.25);
-    }
-
-    .banner-dots span.active {
-      background: var(--gold-main);
-      width: 14px;
-      border-radius: 4px;
-    }
-
+    /* Sections & Live Channels Grid */
     .channel-section {
-      padding: 16px 16px 6px;
+      padding: 10px 16px 6px;
     }
 
     .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       gap: 10px;
     }
 
     .section-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--gold-light);
       white-space: nowrap;
@@ -379,30 +258,13 @@
     .section-divider {
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, rgba(212, 175, 55, 0.4), rgba(212, 175, 55, 0.05));
-    }
-
-    .more-btn {
-      background: none;
-      border: none;
-      color: var(--gold-light);
-      font-family: 'Cairo', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.35), transparent);
     }
 
     .channels-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 9px;
-    }
-
-    .channels-grid.expanded {
-      grid-template-columns: repeat(3, 1fr);
     }
 
     .channel-card {
@@ -417,26 +279,11 @@
       text-align: center;
       cursor: pointer;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       overflow: hidden;
     }
 
-    .channel-card:hover,
-    .channel-card:active {
-      transform: translateY(-2px) scale(0.98);
-      border-color: var(--gold-main);
-      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.22);
-    }
-
-    .channel-card.bein-style {
-      background: var(--bein-purple);
-    }
-
-    .channel-card.thamanyah-style {
-      background: var(--thamanyah-dark);
-      border-color: rgba(255, 255, 255, 0.16);
-    }
-
+    .channel-card.bein-style { background: var(--bein-purple); }
+    .channel-card.thamanyah-style { background: var(--thamanyah-dark); }
     .channel-card.other-style {
       background: linear-gradient(145deg, #241D11 0%, #111113 100%);
       border-color: rgba(212, 175, 55, 0.28);
@@ -449,7 +296,7 @@
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.5);
       border: none;
       color: #888;
       display: flex;
@@ -460,9 +307,7 @@
       z-index: 3;
     }
 
-    .card-fav-dot.active {
-      color: #FACC15;
-    }
+    .card-fav-dot.active { color: #FACC15; }
 
     .card-quality-badge {
       position: absolute;
@@ -475,22 +320,21 @@
       border-radius: 4px;
       background: rgba(212, 175, 55, 0.2);
       color: var(--gold-light);
-      border: 1px solid rgba(212, 175, 55, 0.4);
     }
 
     .card-logo-bein {
       font-family: 'Montserrat', sans-serif;
       font-weight: 900;
-      font-size: 19px;
+      font-size: 18px;
       line-height: 0.95;
       color: #FFFFFF;
     }
 
     .card-logo-bein small {
       display: block;
-      font-size: 7.5px;
+      font-size: 7px;
       font-weight: 700;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.2px;
       margin-top: 2px;
       color: #E2D9F3;
     }
@@ -498,37 +342,124 @@
     .card-logo-thamanyah {
       font-family: 'Cairo', sans-serif;
       font-weight: 900;
-      font-size: 15px;
+      font-size: 13px;
       line-height: 1.15;
       color: #FFFFFF;
-      word-break: break-word;
     }
 
     .card-num-badge {
-      margin-top: 6px;
-      min-width: 34px;
-      padding: 1px 7px;
+      margin-top: 5px;
+      min-width: 32px;
+      padding: 1px 6px;
       border-radius: 5px;
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
-      font-size: 12px;
+      font-size: 11px;
       background: rgba(255, 255, 255, 0.14);
       color: #FFFFFF;
     }
 
-    .card-num-badge.gold-4k {
-      background: rgba(212, 175, 55, 0.18);
+    /* VOD (Movies & Series) Poster Grid */
+    .vod-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 4px 16px 16px;
+    }
+
+    .vod-card {
+      position: relative;
+      background: var(--bg-card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    .vod-card:active {
+      transform: scale(0.97);
+      border-color: var(--gold-main);
+    }
+
+    .vod-poster-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      background: linear-gradient(160deg, #252015, #0E0E11);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .vod-poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .vod-poster-placeholder {
+      padding: 10px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 13px;
       color: var(--gold-light);
-      border: 1px solid rgba(212, 175, 55, 0.45);
     }
 
-    .card-num-badge.news {
-      font-size: 9.5px;
-      background: #FFFFFF;
-      color: #2B0F4C;
+    .vod-rating-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(0, 0, 0, 0.78);
+      color: #FACC15;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
     }
 
-    /* Modals (Player & Edit Channel) */
+    .vod-year-badge {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: var(--gold-gradient);
+      color: #080808;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .vod-info {
+      padding: 7px 8px;
+    }
+
+    .vod-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #FFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vod-meta {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Tab Views */
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+
+    /* Modals */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -538,21 +469,20 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 16px;
+      padding: 14px;
     }
 
-    .modal-overlay.open {
-      display: flex;
-    }
+    .modal-overlay.open { display: flex; }
 
     .modal-box {
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
       background: #121215;
       border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
     }
 
     .modal-top-bar {
@@ -562,30 +492,13 @@
       padding: 12px 16px;
       background: #18181C;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .player-channel-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .live-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #EF4444;
-      box-shadow: 0 0 8px #EF4444;
-      animation: pulse 1.4s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
 
     .modal-title {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--gold-light);
     }
@@ -594,10 +507,10 @@
       background: rgba(255, 255, 255, 0.08);
       border: none;
       color: #FFF;
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      font-size: 18px;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      font-size: 16px;
       cursor: pointer;
     }
 
@@ -612,11 +525,10 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      background: #000;
     }
 
     .player-controls-bar {
-      padding: 14px 16px;
+      padding: 12px 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -625,7 +537,6 @@
     .stream-status-text {
       font-size: 12px;
       color: #B4B4BE;
-      line-height: 1.5;
     }
 
     .player-actions {
@@ -638,7 +549,7 @@
       background: var(--gold-gradient);
       color: #0B0B0B;
       border: none;
-      border-radius: 12px;
+      border-radius: 11px;
       padding: 10px 14px;
       font-family: 'Cairo', sans-serif;
       font-weight: 800;
@@ -650,7 +561,7 @@
       background: #202026;
       color: #FFF;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
+      border-radius: 11px;
       padding: 10px 14px;
       font-family: 'Cairo', sans-serif;
       font-weight: 700;
@@ -658,45 +569,67 @@
       cursor: pointer;
     }
 
-    .tab-view {
-      display: none;
-      padding: 12px 16px 24px;
+    /* Series Episodes Drawer */
+    .series-hero {
+      display: flex;
+      gap: 12px;
+      padding: 14px 16px;
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.12), transparent);
     }
 
-    .tab-view.active {
-      display: block;
+    .series-hero-poster {
+      width: 85px;
+      height: 125px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #1F1F24;
+      flex-shrink: 0;
     }
 
+    .episodes-list {
+      padding: 8px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .episode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #18181D;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 11px;
+      cursor: pointer;
+    }
+
+    .episode-row:active {
+      border-color: var(--gold-main);
+    }
+
+    /* Settings & Forms */
     .info-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
+      border-radius: 15px;
+      padding: 14px;
+      margin: 12px 16px;
     }
 
     .info-card h3 {
       color: var(--gold-light);
-      font-size: 16px;
+      font-size: 15px;
       margin-bottom: 8px;
     }
 
-    .info-card p, .info-card li {
-      color: #CFCFD8;
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
+    .form-group { margin-bottom: 10px; }
     .form-group label {
       display: block;
       font-size: 12px;
       font-weight: 700;
       color: var(--gold-light);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .form-control {
@@ -704,95 +637,39 @@
       background: #101013;
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       color: #FFF;
       font-family: 'Cairo', sans-serif;
       font-size: 13px;
       outline: none;
     }
 
-    .form-control:focus {
-      border-color: var(--gold-main);
-    }
-
-    .manage-channel-row {
+    .manage-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      background: #131317;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 9px 10px;
+      background: #121216;
       border-radius: 10px;
-      margin-bottom: 8px;
-      font-size: 13px;
-    }
-
-    .manage-channel-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      overflow: hidden;
-    }
-
-    .manage-channel-name {
-      font-weight: 800;
-      color: #FFFFFF;
-    }
-
-    .manage-channel-status {
-      font-size: 11px;
-      color: #9E9EA8;
-    }
-
-    .edit-btn {
-      font-family: 'Cairo', sans-serif;
-      font-size: 12px;
-      font-weight: 800;
-      color: #0B0B0B;
-      background: var(--gold-gradient);
-      border: none;
-      padding: 5px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .match-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px;
-      background: #151518;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      margin-bottom: 8px;
-    }
-
-    .match-time {
-      background: rgba(212, 175, 55, 0.15);
-      color: var(--gold-light);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-weight: 800;
+      margin-bottom: 6px;
       font-size: 12px;
     }
 
+    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 480px;
-      background: rgba(12, 12, 14, 0.96);
+      max-width: 520px;
+      background: rgba(12, 12, 14, 0.97);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid rgba(212, 175, 55, 0.22);
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
       display: flex;
       justify-content: space-around;
-      padding: 8px 6px calc(8px + var(--safe-bottom));
+      padding: 8px 4px calc(8px + var(--safe-bottom));
       z-index: 900;
     }
 
@@ -803,13 +680,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       font-family: 'Cairo', sans-serif;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       flex: 1;
-      transition: color 0.2s ease;
     }
 
     .nav-item.active {
@@ -817,44 +693,42 @@
     }
 
     .nav-item svg {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
     }
 
     .empty-state {
       text-align: center;
       padding: 36px 16px;
       color: #8E8E98;
-      font-size: 14px;
+      font-size: 13px;
+      grid-column: 1 / -1;
     }
 
     .toast {
       position: fixed;
-      top: calc(16px + var(--safe-top));
+      top: calc(14px + var(--safe-top));
       left: 50%;
       transform: translateX(-50%) translateY(-120px);
       background: var(--gold-gradient);
       color: #090909;
       font-weight: 800;
-      font-size: 13px;
-      padding: 10px 20px;
+      font-size: 12px;
+      padding: 9px 18px;
       border-radius: 99px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
       z-index: 2000;
       transition: transform 0.3s ease;
     }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
   <div class="app-shell">
+    <!-- Top Header -->
     <header class="top-header">
       <div class="brand-row">
-        <div class="brand-logo-box" aria-hidden="true">
-          <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+        <div class="brand-logo-box">
+          <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
             <defs>
               <linearGradient id="goldGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FFF2B2"/>
@@ -862,218 +736,210 @@
                 <stop offset="100%" stop-color="#8C6614"/>
               </linearGradient>
             </defs>
-            <path d="M22 10L32 20L42 10" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 10L32 20L42 10" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
             <rect x="10" y="20" width="44" height="32" rx="9" stroke="url(#goldGrad)" stroke-width="4.5"/>
             <path d="M27 29L41 36L27 43V29Z" fill="url(#goldGrad)"/>
           </svg>
         </div>
 
         <div class="brand-title-wrap">
-          <h1 class="brand-title">ABO FAHAD TV</h1>
-          <div class="brand-subtitle">مشاهدة ممتعة للجميع</div>
+          <h1 class="brand-title">ABO FAHAD IPTV</h1>
+          <div class="brand-subtitle">قنوات مباشرة • أفلام • مسلسلات</div>
         </div>
 
-        <button class="header-fav-btn" id="quickFavBtn" title="المفضلة">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-          </svg>
-        </button>
+        <div class="header-actions">
+          <button class="icon-btn" onclick="switchTab('settings')" title="إضافة M3U">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
       </div>
 
       <div class="search-box">
-        <input type="text" id="searchInput" class="search-input" placeholder="البحث عن قناة..." autocomplete="off" />
-        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن قناة، فيلم، أو مسلسل..." autocomplete="off" />
+        <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
       </div>
     </header>
 
-    <main id="tab-home" class="tab-view active" style="padding: 0;">
-      <div class="categories-bar" id="categoryBar">
-        <button class="cat-pill active" data-cat="all">الكل</button>
+    <!-- 1. LIVE TV TAB -->
+    <main id="tab-live" class="tab-view active">
+      <div class="categories-bar" id="liveCategoryBar">
+        <button class="cat-pill active" data-cat="all">جميع القنوات</button>
         <button class="cat-pill" data-cat="bein">beIN SPORTS</button>
         <button class="cat-pill" data-cat="thamanyah">THAMANYAH</button>
-        <button class="cat-pill" data-cat="other">رياضة أخرى</button>
+        <button class="cat-pill" data-cat="other">رياضة وعامة</button>
       </div>
 
-      <div class="banners-container" id="bannersContainer">
-        <div class="hero-banner banner-bein" onclick="filterByCategory('bein')">
-          <div class="banner-content">
-            <div class="banner-left">
-              <div class="bein-wordmark">beIN<span>SPORTS</span></div>
-              <div class="banner-cta">beIN SPORTS ◀</div>
-            </div>
-            <div class="banner-art">
-              <svg width="92" height="110" viewBox="0 0 100 120" fill="none">
-                <defs>
-                  <linearGradient id="trophyGrad" x1="15" y1="10" x2="85" y2="110" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#FFFFFF"/>
-                    <stop offset="45%" stop-color="#CBD5E1"/>
-                    <stop offset="100%" stop-color="#64748B"/>
-                  </linearGradient>
-                </defs>
-                <path d="M28 22H72L66 64C64 76 56 82 50 82C44 82 36 76 34 64L28 22Z" fill="url(#trophyGrad)"/>
-                <path d="M28 28C14 28 10 46 24 56" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round"/>
-                <path d="M72 28C86 28 90 46 76 56" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round"/>
-                <rect x="44" y="80" width="12" height="18" fill="#94A3B8"/>
-                <rect x="32" y="98" width="36" height="10" rx="3" fill="#CBD5E1"/>
-              </svg>
-            </div>
-          </div>
+      <!-- IBO Player Style Quick Access Cards -->
+      <div class="portal-stats-bar">
+        <div class="portal-stat-card" onclick="switchTab('live')">
+          <div class="portal-stat-icon">📡</div>
+          <div class="portal-stat-title">البث المباشر</div>
+          <div class="portal-stat-count" id="liveCountLabel">0 قناة</div>
         </div>
-
-        <div class="banner-dots">
-          <span class="active"></span>
-          <span></span>
-          <span></span>
+        <div class="portal-stat-card" onclick="switchTab('movies')">
+          <div class="portal-stat-icon">🎬</div>
+          <div class="portal-stat-title">الأفلام</div>
+          <div class="portal-stat-count" id="moviesCountLabel">0 فيلم</div>
         </div>
-
-        <div class="hero-banner banner-thamanyah" onclick="filterByCategory('thamanyah')">
-          <div class="banner-content">
-            <div class="banner-left">
-              <div class="thamanyah-wordmark">ثمانية<span>thamanyah</span></div>
-              <div class="banner-cta">THAMANYAH ◀</div>
-            </div>
-            <div class="banner-art">
-              <svg width="96" height="96" viewBox="0 0 100 100" fill="none">
-                <path d="M50 12C54 44 68 68 88 84C68 78 56 76 50 82C44 76 32 78 12 84C32 68 46 44 50 12Z" fill="#FFFFFF"/>
-              </svg>
-            </div>
-          </div>
+        <div class="portal-stat-card" onclick="switchTab('series')">
+          <div class="portal-stat-icon">📺</div>
+          <div class="portal-stat-title">المسلسلات</div>
+          <div class="portal-stat-count" id="seriesCountLabel">0 مسلسل</div>
         </div>
       </div>
 
-      <div id="sectionsWrapper"></div>
+      <div id="liveSectionsWrapper"></div>
     </main>
 
+    <!-- 2. MOVIES (VOD) TAB -->
+    <section id="tab-movies" class="tab-view">
+      <div class="categories-bar" id="movieCategoryBar">
+        <button class="cat-pill active" data-mcat="all">الكل</button>
+        <button class="cat-pill" data-mcat="arabic">أفلام عربية</button>
+        <button class="cat-pill" data-mcat="action">أكشن وإثارة</button>
+        <button class="cat-pill" data-mcat="drama">دراما</button>
+      </div>
+      <div class="vod-grid" id="moviesGrid"></div>
+    </section>
+
+    <!-- 3. SERIES TAB -->
+    <section id="tab-series" class="tab-view">
+      <div class="categories-bar" id="seriesCategoryBar">
+        <button class="cat-pill active" data-scat="all">الكل</button>
+        <button class="cat-pill" data-scat="arabic">مسلسلات عربية</button>
+        <button class="cat-pill" data-scat="foreign">مسلسلات أجنبية</button>
+        <button class="cat-pill" data-scat="turkish">مسلسلات تركية</button>
+      </div>
+      <div class="vod-grid" id="seriesGrid"></div>
+    </section>
+
+    <!-- 4. FAVORITES TAB -->
     <section id="tab-favorites" class="tab-view">
-      <div class="section-header">
-        <h2 class="section-title">القنوات المفضلة ⭐</h2>
-        <div class="section-divider"></div>
+      <div class="channel-section">
+        <div class="section-header">
+          <h2 class="section-title">القنوات المفضلة ⭐</h2>
+          <div class="section-divider"></div>
+        </div>
+        <div id="favChannelsGrid" class="channels-grid"></div>
       </div>
-      <div id="favoritesGrid" class="channels-grid expanded"></div>
-    </section>
 
-    <section id="tab-schedule" class="tab-view">
-      <div class="section-header">
-        <h2 class="section-title">جدول البث والمباريات</h2>
-        <div class="section-divider"></div>
-      </div>
-      <div class="info-card">
-        <div class="match-row">
-          <div>
-            <div style="font-weight:800; font-size:14px;">نقل مباشر عبر التطبيق</div>
-            <div style="font-size:12px; color:#9E9EA8;">قناة ثمانية 4K</div>
-          </div>
-          <span class="match-time">21:00</span>
+      <div class="channel-section">
+        <div class="section-header">
+          <h2 class="section-title">الأفلام والمسلسلات المفضلة 🎬</h2>
+          <div class="section-divider"></div>
         </div>
-        <div class="match-row">
-          <div>
-            <div style="font-weight:800; font-size:14px;">تغطية رياضية مباشرة</div>
-            <div style="font-size:12px; color:#9E9EA8;">beIN SPORTS NEWS</div>
-          </div>
-          <span class="match-time">مباشر</span>
-        </div>
-        <div class="match-row">
-          <div>
-            <div style="font-weight:800; font-size:14px;">بث رياضي متواصل</div>
-            <div style="font-size:12px; color:#9E9EA8;">قناة ثمانية 1</div>
-          </div>
-          <span class="match-time">23:30</span>
-        </div>
+        <div id="favVodGrid" class="vod-grid" style="padding:0;"></div>
       </div>
     </section>
 
-    <section id="tab-about" class="tab-view">
-      <div class="info-card">
-        <h3>حول تطبيق ABO FAHAD TV</h3>
-        <p>منصة ويب رياضية بواجهة سوداء وذهبية تعمل مباشرة على متصفح سفاري في الآيفون والأندرويد والكمبيوتر دون الحاجة إلى رسيفر.</p>
-      </div>
-      <div class="info-card">
-        <h3>التثبيت على شاشة الآيفون (iOS)</h3>
-        <ul style="padding-right: 18px;">
-          <li>افتح الرابط عبر متصفح <strong>Safari</strong> في الآيفون.</li>
-          <li>اضغط على زر <strong>المشاركة (Share)</strong> في أسفل الشاشة.</li>
-          <li>اختر <strong>إضافة إلى الصفحة الرئيسية (Add to Home Screen)</strong>.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- SETTINGS TAB (Add & Edit Channels, No Delete) -->
+    <!-- 5. SETTINGS & PLAYLIST IMPORT TAB -->
     <section id="tab-settings" class="tab-view">
+      <!-- M3U Playlist Importer -->
       <div class="info-card">
-        <h3>إضافة قناة جديدة</h3>
-        <p style="margin-bottom:12px;">أضف قناة جديدة باسمها ورابط البث المباشر (m3u8 / mp4):</p>
-
+        <h3>📥 استيراد ملف أو رابط M3U (IPTV)</h3>
+        <p style="font-size:12px; color:#A0A0AA; margin-bottom:10px;">
+          أدخل رابط قائمة M3U ليتم فرز القنوات والأفلام والمسلسلات تلقائياً:
+        </p>
         <div class="form-group">
-          <label>اسم القناة</label>
-          <input type="text" id="newChannelName" class="form-control" placeholder="مثال: ثمانية 4" />
+          <input type="url" id="m3uUrlInput" class="form-control" placeholder="http://example.com/get.php?username=..." dir="ltr" />
         </div>
-
-        <div class="form-group">
-          <label>الرقم أو الشارة المختصرة</label>
-          <input type="text" id="newChannelBadge" class="form-control" placeholder="مثال: 4 أو 4K أو HD" />
+        <div style="display:flex; gap:8px;">
+          <button class="btn-gold" onclick="importM3UFromUrl()">تحميل القائمة</button>
+          <label class="btn-dark" style="text-align:center; cursor:pointer;">
+            رفع ملف .m3u
+            <input type="file" id="m3uFileInput" accept=".m3u,.m3u8" style="display:none;" onchange="importM3UFromFile(event)" />
+          </label>
         </div>
+      </div>
 
+      <!-- Manual Add Item (Live / Movie / Series) -->
+      <div class="info-card">
+        <h3>➕ إضافة محتوى يدوياً</h3>
         <div class="form-group">
-          <label>القسم</label>
-          <select id="newChannelGroup" class="form-control">
-            <option value="thamanyah">قنوات THAMANYAH (ثمانية)</option>
-            <option value="bein">قنوات beIN SPORTS</option>
-            <option value="other">رياضة أخرى</option>
+          <label>نوع المحتوى</label>
+          <select id="addType" class="form-control" onchange="toggleAddFormFields()">
+            <option value="live">قناة بث مباشر</option>
+            <option value="movie">فيلم (Movie)</option>
+            <option value="series">مسلسل (حلقة)</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label>رابط البث المباشر</label>
-          <input type="url" id="newChannelUrl" class="form-control" placeholder="https://..." dir="ltr" />
+          <label>الاسم / العنوان</label>
+          <input type="text" id="addTitle" class="form-control" placeholder="مثال: ثمانية 4K أو اسم الفيلم" />
         </div>
 
-        <button class="btn-gold" style="width:100%;" onclick="addCustomChannel()">إضافة القناة وحفظها</button>
+        <div class="form-group" id="groupFieldWrap">
+          <label>التصنيف</label>
+          <select id="addCategory" class="form-control">
+            <option value="thamanyah">قنوات THAMANYAH</option>
+            <option value="bein">قنوات beIN SPORTS</option>
+            <option value="other">رياضة وعامة</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="posterFieldWrap" style="display:none;">
+          <label>رابط صورة البوستر (اختياري)</label>
+          <input type="url" id="addPoster" class="form-control" placeholder="https://image.tmdb.org/..." dir="ltr" />
+        </div>
+
+        <div class="form-group">
+          <label>رابط البث / الفيديو (m3u8 / mp4)</label>
+          <input type="url" id="addStreamUrl" class="form-control" placeholder="https://..." dir="ltr" />
+        </div>
+
+        <button class="btn-gold" style="width:100%;" onclick="addManualItem()">حفظ وإضافة</button>
       </div>
 
+      <!-- Edit Existing Channels -->
       <div class="info-card">
-        <h3>تعديل القنوات وروابط البث</h3>
-        <p style="margin-bottom:12px;">اضغط على <strong>تعديل</strong> بجانب أي قناة لتغيير اسمها أو وضع رابط البث الخاص بها (القنوات المضافة ثابتة لا تُحذف):</p>
+        <h3>⚙️ تعديل روابط القنوات</h3>
         <div id="manageChannelsList"></div>
       </div>
     </section>
 
+    <!-- Bottom Navigation -->
     <nav class="bottom-nav">
-      <button class="nav-item active" data-tab="home">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+      <button class="nav-item active" data-tab="live">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+          <polyline points="17 2 12 7 7 2"></polyline>
         </svg>
-        <span>الرئيسية</span>
+        <span>القنوات</span>
       </button>
+
+      <button class="nav-item" data-tab="movies">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+          <line x1="7" y1="2" x2="7" y2="22"></line>
+          <line x1="17" y1="2" x2="17" y2="22"></line>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+        </svg>
+        <span>الأفلام</span>
+      </button>
+
+      <button class="nav-item" data-tab="series">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        <span>المسلسلات</span>
+      </button>
+
       <button class="nav-item" data-tab="favorites">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="6" width="18" height="14" rx="3"/>
-          <path d="M8 3l4 3 4-3"/>
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
         </svg>
         <span>المفضلة</span>
       </button>
-      <button class="nav-item" data-tab="schedule">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="4" width="18" height="18" rx="2"/>
-          <line x1="16" y1="2" x2="16" y2="6"/>
-          <line x1="8" y1="2" x2="8" y2="6"/>
-          <line x1="3" y1="10" x2="21" y2="10"/>
-        </svg>
-        <span>الجدول</span>
-      </button>
-      <button class="nav-item" data-tab="about">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
-          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
-          <path d="M4 22h16"/>
-          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
-          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
-          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
-        </svg>
-        <span>حول التطبيق</span>
-      </button>
+
       <button class="nav-item" data-tab="settings">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="3"/>
@@ -1088,24 +954,38 @@
   <div class="modal-overlay" id="playerOverlay">
     <div class="modal-box">
       <div class="modal-top-bar">
-        <div class="player-channel-info">
-          <span class="live-dot"></span>
-          <span class="modal-title" id="playerChannelTitle">اسم القناة</span>
-        </div>
-        <button class="modal-close-btn" onclick="closePlayer()" aria-label="إغلاق">✕</button>
+        <span class="modal-title" id="playerTitle">المشغل</span>
+        <button class="modal-close-btn" onclick="closePlayer()">✕</button>
       </div>
-
       <div class="video-wrapper">
         <video id="hlsVideo" controls playsinline webkit-playsinline autoplay></video>
       </div>
-
       <div class="player-controls-bar">
-        <div class="stream-status-text" id="streamStatusText">جاري تشغيل البث...</div>
+        <div class="stream-status-text" id="streamStatusText">جاري التحميل...</div>
         <div class="player-actions">
-          <button class="btn-gold" id="playerFavToggleBtn" onclick="toggleCurrentPlayerFav()">⭐ إضافة للمفضلة</button>
+          <button class="btn-gold" id="playerFavBtn" onclick="toggleCurrentFav()">⭐ إضافة للمفضلة</button>
           <button class="btn-dark" onclick="enablePiP()">صورة داخل صورة</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Series Episodes Modal -->
+  <div class="modal-overlay" id="seriesOverlay">
+    <div class="modal-box">
+      <div class="modal-top-bar">
+        <span class="modal-title" id="seriesModalTitle">تفاصيل المسلسل</span>
+        <button class="modal-close-btn" onclick="closeSeriesModal()">✕</button>
+      </div>
+      <div class="series-hero">
+        <img id="seriesModalPoster" class="series-hero-poster" src="" alt="" />
+        <div>
+          <h3 id="seriesModalName" style="color:var(--gold-light); font-size:16px;"></h3>
+          <p id="seriesModalMeta" style="font-size:12px; color:#A0A0AA; margin:4px 0 10px;"></p>
+          <button class="btn-gold" style="padding:6px 12px; font-size:12px;" id="seriesFavBtn" onclick="toggleCurrentSeriesFav()">⭐ مفضلة</button>
+        </div>
+      </div>
+      <div class="episodes-list" id="seriesEpisodesList"></div>
     </div>
   </div>
 
@@ -1113,25 +993,21 @@
   <div class="modal-overlay" id="editOverlay">
     <div class="modal-box">
       <div class="modal-top-bar">
-        <span class="modal-title">تعديل القناة ورابط البث</span>
-        <button class="modal-close-btn" onclick="closeEditModal()" aria-label="إغلاق">✕</button>
+        <span class="modal-title">تعديل رابط البث</span>
+        <button class="modal-close-btn" onclick="closeEditModal()">✕</button>
       </div>
       <div style="padding: 16px;">
-        <input type="hidden" id="editChannelId" />
+        <input type="hidden" id="editId" />
         <div class="form-group">
-          <label>اسم القناة</label>
-          <input type="text" id="editChannelName" class="form-control" placeholder="أدخل اسم القناة" />
+          <label>الاسم</label>
+          <input type="text" id="editName" class="form-control" />
         </div>
         <div class="form-group">
-          <label>الرقم أو الشارة</label>
-          <input type="text" id="editChannelBadge" class="form-control" placeholder="مثال: 1 أو 4K" />
+          <label>رابط البث (m3u8 / mp4)</label>
+          <input type="url" id="editUrl" class="form-control" dir="ltr" />
         </div>
-        <div class="form-group">
-          <label>رابط البث المباشر (m3u8 / mp4)</label>
-          <input type="url" id="editChannelUrl" class="form-control" placeholder="https://..." dir="ltr" />
-        </div>
-        <div class="player-actions" style="margin-top: 14px;">
-          <button class="btn-gold" onclick="saveChannelEdit()">حفظ التعديلات</button>
+        <div class="player-actions">
+          <button class="btn-gold" onclick="saveEdit()">حفظ</button>
           <button class="btn-dark" onclick="closeEditModal()">إلغاء</button>
         </div>
       </div>
@@ -1141,346 +1017,260 @@
   <div class="toast" id="toastMsg"></div>
 
   <script>
-    const INITIAL_CHANNELS = [
+    // Default Data
+    const DEFAULT_CHANNELS = [
+      { id: 'bein-1', name: 'beIN SPORTS 1', brand: 'beIN', badge: '1', quality: '4K', group: 'bein', streamUrl: '' },
+      { id: 'bein-2', name: 'beIN SPORTS 2', brand: 'beIN', badge: '2', quality: 'FHD', group: 'bein', streamUrl: '' },
+      { id: 'bein-3', name: 'beIN SPORTS 3', brand: 'beIN', badge: '3', quality: 'FHD', group: 'bein', streamUrl: '' },
+      { id: 'bein-news', name: 'beIN SPORTS NEWS', brand: 'beIN', badge: 'NEWS', quality: 'HD', group: 'bein', streamUrl: '' },
+      { id: 'thamanyah-1', name: 'ثمانية 1', brand: 'ثمانية', badge: '1', quality: 'FHD', group: 'thamanyah', streamUrl: '' },
+      { id: 'thamanyah-2', name: 'ثمانية 2', brand: 'ثمانية', badge: '2', quality: 'FHD', group: 'thamanyah', streamUrl: '' },
+      { id: 'thamanyah-4k', name: 'ثمانية 4K', brand: 'ثمانية', badge: '4K', quality: '4K', group: 'thamanyah', streamUrl: '' },
+      { id: 'other-1', name: 'الرياضية 1', brand: 'رياضة', badge: 'HD', quality: 'HD', group: 'other', streamUrl: '' }
+    ];
+
+    const DEFAULT_MOVIES = [
+      { id: 'mov-1', title: 'فيلم تجريبي 1 (أضف رابطك)', category: 'action', year: '2026', rating: '8.5', poster: '', streamUrl: '' },
+      { id: 'mov-2', title: 'فيلم عربي مختار', category: 'arabic', year: '2025', rating: '8.1', poster: '', streamUrl: '' },
+      { id: 'mov-3', title: 'دراما وتشويق', category: 'drama', year: '2026', rating: '7.9', poster: '', streamUrl: '' }
+    ];
+
+    const DEFAULT_SERIES = [
       {
-        id: 'bein-1',
-        name: 'beIN SPORTS 1',
-        brand: 'beIN',
-        badge: '1',
-        quality: '4K',
-        group: 'bein',
-        streamUrl: ''
+        id: 'ser-1',
+        title: 'مسلسل عربي حصري',
+        category: 'arabic',
+        year: '2026',
+        rating: '9.0',
+        poster: '',
+        episodes: [
+          { num: 1, title: 'الحلقة 1', streamUrl: '' },
+          { num: 2, title: 'الحلقة 2', streamUrl: '' }
+        ]
       },
       {
-        id: 'bein-2',
-        name: 'beIN SPORTS 2',
-        brand: 'beIN',
-        badge: '2',
-        quality: 'FHD',
-        group: 'bein',
-        streamUrl: ''
-      },
-      {
-        id: 'bein-3',
-        name: 'beIN SPORTS 3',
-        brand: 'beIN',
-        badge: '3',
-        quality: 'FHD',
-        group: 'bein',
-        streamUrl: ''
-      },
-      {
-        id: 'bein-news',
-        name: 'beIN SPORTS NEWS',
-        brand: 'beIN',
-        badge: 'NEWS',
-        quality: 'HD',
-        group: 'bein',
-        streamUrl: ''
-      },
-      {
-        id: 'thamanyah-1',
-        name: 'ثمانية 1',
-        brand: 'ثمانية',
-        badge: '1',
-        quality: 'FHD',
-        group: 'thamanyah',
-        streamUrl: ''
-      },
-      {
-        id: 'thamanyah-2',
-        name: 'ثمانية 2',
-        brand: 'ثمانية',
-        badge: '2',
-        quality: 'FHD',
-        group: 'thamanyah',
-        streamUrl: ''
-      },
-      {
-        id: 'thamanyah-3',
-        name: 'ثمانية 3',
-        brand: 'ثمانية',
-        badge: '3',
-        quality: 'HD',
-        group: 'thamanyah',
-        streamUrl: ''
-      },
-      {
-        id: 'thamanyah-4k',
-        name: 'ثمانية 4K',
-        brand: 'ثمانية',
-        badge: '4K',
-        quality: '4K',
-        group: 'thamanyah',
-        streamUrl: ''
-      },
-      {
-        id: 'other-1',
-        name: 'القناة الرياضية 1',
-        brand: 'رياضة',
-        badge: 'HD',
-        quality: 'HD',
-        group: 'other',
-        streamUrl: ''
+        id: 'ser-2',
+        title: 'مسلسل أكشن أجنبي',
+        category: 'foreign',
+        year: '2025',
+        rating: '8.8',
+        poster: '',
+        episodes: [
+          { num: 1, title: 'الحلقة 1 - البداية', streamUrl: '' }
+        ]
       }
     ];
 
-    function loadChannels() {
-      const saved = JSON.parse(localStorage.getItem('abofahad_channels_v2'));
-      if (!saved || !Array.isArray(saved) || saved.length === 0) {
-        return INITIAL_CHANNELS.map(c => ({ ...c }));
-      }
-      // Ensure initial channels always exist and cannot be deleted
-      const map = new Map(saved.map(c => [c.id, c]));
-      INITIAL_CHANNELS.forEach(initCh => {
-        if (!map.has(initCh.id)) {
-          map.set(initCh.id, { ...initCh });
-        }
-      });
-      return Array.from(map.values());
-    }
+    let channels = JSON.parse(localStorage.getItem('abofahad_iptv_channels')) || DEFAULT_CHANNELS;
+    let movies = JSON.parse(localStorage.getItem('abofahad_iptv_movies')) || DEFAULT_MOVIES;
+    let series = JSON.parse(localStorage.getItem('abofahad_iptv_series')) || DEFAULT_SERIES;
+    let favorites = JSON.parse(localStorage.getItem('abofahad_iptv_favs')) || ['bein-1', 'thamanyah-4k'];
 
-    let channels = loadChannels();
-    let favorites = JSON.parse(localStorage.getItem('abofahad_favorites')) || ['thamanyah-4k', 'bein-1'];
-    let activeCategory = 'all';
+    let activeTab = 'live';
+    let liveCat = 'all';
+    let movieCat = 'all';
+    let seriesCat = 'all';
     let searchQuery = '';
-    let expandedGroups = {};
-    let currentPlayingChannel = null;
+    let currentPlayingItem = null;
+    let currentSeriesItem = null;
     let hlsInstance = null;
 
+    function saveStorage() {
+      localStorage.setItem('abofahad_iptv_channels', JSON.stringify(channels));
+      localStorage.setItem('abofahad_iptv_movies', JSON.stringify(movies));
+      localStorage.setItem('abofahad_iptv_series', JSON.stringify(series));
+      localStorage.setItem('abofahad_iptv_favs', JSON.stringify(favorites));
+      updateCounters();
+    }
+
+    function updateCounters() {
+      document.getElementById('liveCountLabel').textContent = `${channels.length} قناة`;
+      document.getElementById('moviesCountLabel').textContent = `${movies.length} فيلم`;
+      document.getElementById('seriesCountLabel').textContent = `${series.length} مسلسل`;
+    }
+
     function showToast(msg) {
-      const toast = document.getElementById('toastMsg');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2500);
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
     }
 
-    function saveAll() {
-      localStorage.setItem('abofahad_channels_v2', JSON.stringify(channels));
-      localStorage.setItem('abofahad_favorites', JSON.stringify(favorites));
-    }
-
-    function toggleFavorite(id, event) {
-      if (event) event.stopPropagation();
-      const idx = favorites.indexOf(id);
-      if (idx > -1) {
-        favorites.splice(idx, 1);
-        showToast('تمت الإزالة من المفضلة');
-      } else {
-        favorites.push(id);
-        showToast('تمت الإضافة إلى المفضلة ⭐');
-      }
-      saveAll();
-      renderHome();
-      renderFavorites();
-      updatePlayerFavButton();
-    }
-
-    function createChannelCardHTML(ch) {
+    // Render Live Channels
+    function createChannelCard(ch) {
       const isFav = favorites.includes(ch.id);
       const styleClass = ch.group === 'bein' ? 'bein-style' : (ch.group === 'thamanyah' ? 'thamanyah-style' : 'other-style');
-      const badgeClass = ch.badge === '4K' ? 'gold-4k' : (ch.badge === 'NEWS' ? 'news' : '');
-
       const logoHTML = ch.group === 'bein'
         ? `<div class="card-logo-bein">beIN<small>SPORTS</small></div>`
         : `<div class="card-logo-thamanyah">${ch.brand || ch.name}</div>`;
 
       return `
-        <div class="channel-card ${styleClass}" onclick="openPlayer('${ch.id}')">
-          <button class="card-fav-dot ${isFav ? 'active' : ''}" onclick="toggleFavorite('${ch.id}', event)" title="مفضلة">★</button>
+        <div class="channel-card ${styleClass}" onclick="playMedia('${ch.id}', 'live')">
+          <button class="card-fav-dot ${isFav ? 'active' : ''}" onclick="toggleFav('${ch.id}', event)">★</button>
           <span class="card-quality-badge">${ch.quality || 'HD'}</span>
           ${logoHTML}
-          <div class="card-num-badge ${badgeClass}">${ch.badge}</div>
+          <div class="card-num-badge">${ch.badge || 'LIVE'}</div>
         </div>
       `;
     }
 
-    function renderHome() {
-      const wrapper = document.getElementById('sectionsWrapper');
-      const banners = document.getElementById('bannersContainer');
-      const q = searchQuery.trim().toLowerCase();
-
-      banners.style.display = (q.length > 0 || activeCategory !== 'all') ? 'none' : 'flex';
-
+    function renderLive() {
+      const wrapper = document.getElementById('liveSectionsWrapper');
+      const q = searchQuery.toLowerCase();
       const groups = [
         { key: 'bein', title: 'قنوات beIN SPORTS' },
         { key: 'thamanyah', title: 'قنوات THAMANYAH' },
-        { key: 'other', title: 'قنوات رياضية أخرى' }
+        { key: 'other', title: 'قنوات رياضية وعامة' }
       ];
 
       let html = '';
       groups.forEach(g => {
-        if (activeCategory !== 'all' && activeCategory !== g.key) return;
-
-        let items = channels.filter(c => c.group === g.key);
-        if (q) {
-          items = items.filter(c =>
-            c.name.toLowerCase().includes(q) ||
-            (c.brand && c.brand.toLowerCase().includes(q)) ||
-            c.badge.toLowerCase().includes(q)
-          );
-        }
-
-        if (items.length === 0) return;
-
-        const isExpanded = !!expandedGroups[g.key] || activeCategory !== 'all' || q.length > 0;
-        const visibleItems = isExpanded ? items : items.slice(0, 4);
+        if (liveCat !== 'all' && liveCat !== g.key) return;
+        let list = channels.filter(c => c.group === g.key);
+        if (q) list = list.filter(c => c.name.toLowerCase().includes(q));
+        if (list.length === 0) return;
 
         html += `
           <section class="channel-section">
             <div class="section-header">
               <h2 class="section-title">${g.title}</h2>
               <div class="section-divider"></div>
-              <button class="more-btn" onclick="toggleGroupExpand('${g.key}')">
-                ${isExpanded && items.length > 4 ? 'أقل ↑' : 'المزيد ←'}
-              </button>
             </div>
-            <div class="channels-grid ${isExpanded && items.length <= 3 ? 'expanded' : ''}">
-              ${visibleItems.map(createChannelCardHTML).join('')}
+            <div class="channels-grid">
+              ${list.map(createChannelCard).join('')}
             </div>
           </section>
         `;
       });
 
-      if (!html) {
-        html = `<div class="empty-state">لا توجد قنوات مطابقة لبحثك "${searchQuery}"</div>`;
-      }
+      wrapper.innerHTML = html || `<div class="empty-state">لا توجد قنوات مطابقة</div>`;
+    }
 
-      wrapper.innerHTML = html;
+    // Render Movies & Series Posters
+    function createVodCard(item, type) {
+      const posterHTML = item.poster
+        ? `<img src="${item.poster}" class="vod-poster-img" loading="lazy" alt="${item.title}" />`
+        : `<div class="vod-poster-placeholder">${item.title}</div>`;
+
+      const action = type === 'movie'
+        ? `playMedia('${item.id}', 'movie')`
+        : `openSeriesModal('${item.id}')`;
+
+      return `
+        <div class="vod-card" onclick="${action}">
+          <div class="vod-poster-wrap">
+            ${posterHTML}
+            <span class="vod-rating-badge">★ ${item.rating || '8.0'}</span>
+            <span class="vod-year-badge">${item.year || '2026'}</span>
+          </div>
+          <div class="vod-info">
+            <div class="vod-title">${item.title}</div>
+            <div class="vod-meta">${type === 'movie' ? 'فيلم • FHD' : `${item.episodes?.length || 1} حلقات`}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMovies() {
+      const grid = document.getElementById('moviesGrid');
+      const q = searchQuery.toLowerCase();
+      let list = movies;
+      if (movieCat !== 'all') list = list.filter(m => m.category === movieCat);
+      if (q) list = list.filter(m => m.title.toLowerCase().includes(q));
+
+      grid.innerHTML = list.length
+        ? list.map(m => createVodCard(m, 'movie')).join('')
+        : `<div class="empty-state">لا توجد أفلام متاحة حالياً. أضف أفلامك أو استورد ملف M3U من الإعدادات.</div>`;
+    }
+
+    function renderSeries() {
+      const grid = document.getElementById('seriesGrid');
+      const q = searchQuery.toLowerCase();
+      let list = series;
+      if (seriesCat !== 'all') list = list.filter(s => s.category === seriesCat);
+      if (q) list = list.filter(s => s.title.toLowerCase().includes(q));
+
+      grid.innerHTML = list.length
+        ? list.map(s => createVodCard(s, 'series')).join('')
+        : `<div class="empty-state">لا توجد مسلسلات متاحة حالياً.</div>`;
     }
 
     function renderFavorites() {
-      const grid = document.getElementById('favoritesGrid');
-      const favChannels = channels.filter(c => favorites.includes(c.id));
-      if (favChannels.length === 0) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">لا توجد قنوات في المفضلة حالياً.</div>`;
-        return;
+      const chGrid = document.getElementById('favChannelsGrid');
+      const vodGrid = document.getElementById('favVodGrid');
+
+      const favCh = channels.filter(c => favorites.includes(c.id));
+      const favMov = movies.filter(m => favorites.includes(m.id));
+      const favSer = series.filter(s => favorites.includes(s.id));
+
+      chGrid.innerHTML = favCh.length
+        ? favCh.map(createChannelCard).join('')
+        : `<div class="empty-state">لا توجد قنوات مفضلة</div>`;
+
+      const vodHtml = [
+        ...favMov.map(m => createVodCard(m, 'movie')),
+        ...favSer.map(s => createVodCard(s, 'series'))
+      ].join('');
+
+      vodGrid.innerHTML = vodHtml || `<div class="empty-state">لا توجد أفلام أو مسلسلات مفضلة</div>`;
+    }
+
+    // Series Episodes Modal
+    function openSeriesModal(seriesId) {
+      const item = series.find(s => s.id === seriesId);
+      if (!item) return;
+      currentSeriesItem = item;
+
+      document.getElementById('seriesModalTitle').textContent = item.title;
+      document.getElementById('seriesModalName').textContent = item.title;
+      document.getElementById('seriesModalMeta').textContent = `التقييم: ★ ${item.rating || '8.5'} • ${item.episodes.length} حلقات`;
+      document.getElementById('seriesModalPoster').src = item.poster || 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="150"><rect width="100%" height="100%" fill="%2318181D"/></svg>';
+
+      const isFav = favorites.includes(item.id);
+      document.getElementById('seriesFavBtn').textContent = isFav ? '★ في المفضلة' : '⭐ إضافة للمفضلة';
+
+      const epContainer = document.getElementById('seriesEpisodesList');
+      epContainer.innerHTML = item.episodes.map((ep, idx) => `
+        <div class="episode-row" onclick="playEpisode('${item.id}', ${idx})">
+          <span style="font-weight:800; font-size:13px;">▶ ${ep.title}</span>
+          <span style="font-size:11px; color:var(--gold-light);">تشغيل</span>
+        </div>
+      `).join('');
+
+      document.getElementById('seriesOverlay').classList.add('open');
+    }
+
+    function closeSeriesModal() {
+      document.getElementById('seriesOverlay').classList.remove('open');
+    }
+
+    function playEpisode(seriesId, epIndex) {
+      const s = series.find(x => x.id === seriesId);
+      if (!s || !s.episodes[epIndex]) return;
+      const ep = s.episodes[epIndex];
+      closeSeriesModal();
+      startVideoStream(`${s.title} - ${ep.title}`, ep.streamUrl, s.id);
+    }
+
+    // Video Player Logic
+    function playMedia(id, type) {
+      if (type === 'live') {
+        const ch = channels.find(c => c.id === id);
+        if (ch) startVideoStream(ch.name, ch.streamUrl, ch.id);
+      } else if (type === 'movie') {
+        const mov = movies.find(m => m.id === id);
+        if (mov) startVideoStream(mov.title, mov.streamUrl, mov.id);
       }
-      grid.innerHTML = favChannels.map(createChannelCardHTML).join('');
     }
 
-    function renderManageChannelsList() {
-      const container = document.getElementById('manageChannelsList');
-      container.innerHTML = channels.map(ch => {
-        const hasUrl = ch.streamUrl && ch.streamUrl.trim().length > 0;
-        return `
-          <div class="manage-channel-row">
-            <div class="manage-channel-meta">
-              <span class="manage-channel-name">${ch.name} (${ch.badge})</span>
-              <span class="manage-channel-status">${hasUrl ? 'تم ضبط رابط البث ✅' : 'لم يتم إضافة رابط بث بعد'}</span>
-            </div>
-            <button class="edit-btn" onclick="openEditModal('${ch.id}')">تعديل</button>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // Add New Channel (Permanent - cannot be deleted)
-    function addCustomChannel() {
-      const name = document.getElementById('newChannelName').value.trim();
-      const badge = document.getElementById('newChannelBadge').value.trim() || 'HD';
-      const group = document.getElementById('newChannelGroup').value;
-      const streamUrl = document.getElementById('newChannelUrl').value.trim();
-
-      if (!name) {
-        showToast('يرجى إدخال اسم القناة');
-        return;
-      }
-
-      const newCh = {
-        id: 'ch-' + Date.now(),
-        name,
-        brand: group === 'bein' ? 'beIN' : name,
-        badge: badge.toUpperCase(),
-        quality: badge.toUpperCase().includes('4K') ? '4K' : 'FHD',
-        group,
-        streamUrl
-      };
-
-      channels.push(newCh);
-      saveAll();
-
-      document.getElementById('newChannelName').value = '';
-      document.getElementById('newChannelBadge').value = '';
-      document.getElementById('newChannelUrl').value = '';
-
-      renderHome();
-      renderManageChannelsList();
-      showToast('تمت إضافة القناة وتثبيتها ✅');
-    }
-
-    // Edit Channel Name & Stream URL
-    function openEditModal(id) {
-      const ch = channels.find(c => c.id === id);
-      if (!ch) return;
-
-      document.getElementById('editChannelId').value = ch.id;
-      document.getElementById('editChannelName').value = ch.name;
-      document.getElementById('editChannelBadge').value = ch.badge;
-      document.getElementById('editChannelUrl').value = ch.streamUrl || '';
-      document.getElementById('editOverlay').classList.add('open');
-    }
-
-    function closeEditModal() {
-      document.getElementById('editOverlay').classList.remove('open');
-    }
-
-    function saveChannelEdit() {
-      const id = document.getElementById('editChannelId').value;
-      const newName = document.getElementById('editChannelName').value.trim();
-      const newBadge = document.getElementById('editChannelBadge').value.trim() || 'HD';
-      const newUrl = document.getElementById('editChannelUrl').value.trim();
-
-      if (!newName) {
-        showToast('اسم القناة لا يمكن أن يكون فارغاً');
-        return;
-      }
-
-      const ch = channels.find(c => c.id === id);
-      if (ch) {
-        ch.name = newName;
-        if (ch.group !== 'bein') {
-          ch.brand = newName;
-        }
-        ch.badge = newBadge.toUpperCase();
-        ch.quality = ch.badge.includes('4K') ? '4K' : (ch.quality || 'FHD');
-        ch.streamUrl = newUrl;
-        saveAll();
-      }
-
-      closeEditModal();
-      renderHome();
-      renderFavorites();
-      renderManageChannelsList();
-      showToast('تم حفظ التعديلات بنجاح ✅');
-    }
-
-    function toggleGroupExpand(key) {
-      expandedGroups[key] = !expandedGroups[key];
-      renderHome();
-    }
-
-    function filterByCategory(cat) {
-      activeCategory = cat;
-      document.querySelectorAll('.cat-pill').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.cat === cat);
-      });
-      renderHome();
-    }
-
-    // Video Player
-    function openPlayer(channelId) {
-      const ch = channels.find(c => c.id === channelId);
-      if (!ch) return;
-
-      currentPlayingChannel = ch;
+    function startVideoStream(title, url, favId) {
+      currentPlayingItem = { id: favId, title, url };
       const overlay = document.getElementById('playerOverlay');
       const video = document.getElementById('hlsVideo');
-      const titleEl = document.getElementById('playerChannelTitle');
       const statusEl = document.getElementById('streamStatusText');
 
-      titleEl.textContent = `${ch.name} (${ch.quality || 'HD'})`;
-      updatePlayerFavButton();
+      document.getElementById('playerTitle').textContent = title;
+      updatePlayerFavBtn();
       overlay.classList.add('open');
 
       if (hlsInstance) {
@@ -1488,120 +1278,334 @@
         hlsInstance = null;
       }
 
-      const url = (ch.streamUrl || '').trim();
-      if (!url) {
+      if (!url || !url.trim()) {
         video.removeAttribute('src');
         video.load();
-        statusEl.textContent = 'لم يتم إضافة رابط بث لهذه القناة. يمكنك إضافته من الإعدادات > تعديل.';
+        statusEl.textContent = 'لم يتم ربط رابط بث لهذا المحتوى بعد. أضف الرابط من الإعدادات.';
         return;
       }
 
       statusEl.textContent = 'جاري تشغيل البث...';
-
       if (video.canPlayType('application/vnd.apple.mpegurl')) {
         video.src = url;
-        video.addEventListener('loadedmetadata', () => {
-          statusEl.textContent = 'البث جاهز للتشغيل';
-          video.play().catch(() => {});
-        }, { once: true });
-      } else if (window.Hls && Hls.isSupported()) {
+        video.play().then(() => statusEl.textContent = 'يعمل الآن').catch(() => {});
+      } else if (window.Hls && Hls.isSupported() && url.includes('.m3u8')) {
         hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
         hlsInstance.loadSource(url);
         hlsInstance.attachMedia(video);
         hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
-          statusEl.textContent = 'البث جاهز للتشغيل';
+          statusEl.textContent = 'يعمل الآن';
           video.play().catch(() => {});
-        });
-        hlsInstance.on(Hls.Events.ERROR, (event, data) => {
-          if (data.fatal) {
-            statusEl.textContent = 'تعذر تشغيل البث حالياً. تأكد من الرابط من الإعدادات.';
-          }
         });
       } else {
         video.src = url;
-        video.play().catch(() => {});
+        video.play().then(() => statusEl.textContent = 'يعمل الآن').catch(() => {});
       }
     }
 
     function closePlayer() {
-      const overlay = document.getElementById('playerOverlay');
       const video = document.getElementById('hlsVideo');
       video.pause();
       video.removeAttribute('src');
       video.load();
-      if (hlsInstance) {
-        hlsInstance.destroy();
-        hlsInstance = null;
-      }
-      overlay.classList.remove('open');
-      currentPlayingChannel = null;
+      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+      document.getElementById('playerOverlay').classList.remove('open');
     }
 
-    function updatePlayerFavButton() {
-      if (!currentPlayingChannel) return;
-      const btn = document.getElementById('playerFavToggleBtn');
-      const isFav = favorites.includes(currentPlayingChannel.id);
-      btn.textContent = isFav ? '★ في المفضلة' : '⭐ إضافة للمفضلة';
+    function toggleFav(id, e) {
+      if (e) e.stopPropagation();
+      const idx = favorites.indexOf(id);
+      if (idx > -1) favorites.splice(idx, 1);
+      else favorites.push(id);
+      saveStorage();
+      renderAll();
+      updatePlayerFavBtn();
     }
 
-    function toggleCurrentPlayerFav() {
-      if (!currentPlayingChannel) return;
-      toggleFavorite(currentPlayingChannel.id);
+    function toggleCurrentFav() {
+      if (currentPlayingItem) toggleFav(currentPlayingItem.id);
+    }
+
+    function toggleCurrentSeriesFav() {
+      if (!currentSeriesItem) return;
+      toggleFav(currentSeriesItem.id);
+      const isFav = favorites.includes(currentSeriesItem.id);
+      document.getElementById('seriesFavBtn').textContent = isFav ? '★ في المفضلة' : '⭐ إضافة للمفضلة';
+    }
+
+    function updatePlayerFavBtn() {
+      if (!currentPlayingItem) return;
+      const isFav = favorites.includes(currentPlayingItem.id);
+      document.getElementById('playerFavBtn').textContent = isFav ? '★ في المفضلة' : '⭐ إضافة للمفضلة';
     }
 
     async function enablePiP() {
       const video = document.getElementById('hlsVideo');
       try {
-        if (document.pictureInPictureElement) {
-          await document.exitPictureInPicture();
-        } else if (video.requestPictureInPicture) {
-          await video.requestPictureInPicture();
-        } else if (video.webkitSetPresentationMode) {
-          video.webkitSetPresentationMode('picture-in-picture');
-        } else {
-          showToast('وضع صورة داخل صورة غير مدعوم حالياً');
+        if (document.pictureInPictureElement) await document.exitPictureInPicture();
+        else if (video.requestPictureInPicture) await video.requestPictureInPicture();
+        else if (video.webkitSetPresentationMode) video.webkitSetPresentationMode('picture-in-picture');
+      } catch (e) { showToast('ابدأ التشغيل أولاً'); }
+    }
+
+    // M3U Parser (Auto-splits Live Channels, Movies, and Series)
+    function parseAndLoadM3U(m3uText) {
+      const lines = m3uText.split(/\r?\n/);
+      let currentMeta = null;
+      let addedCount = 0;
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (line.startsWith('#EXTINF:')) {
+          const nameMatch = line.split(',').pop().trim();
+          const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
+          const groupMatch = line.match(/group-title="([^"]*)"/i);
+          currentMeta = {
+            name: nameMatch || 'بدون اسم',
+            poster: logoMatch ? logoMatch[1] : '',
+            groupTitle: groupMatch ? groupMatch[1].toLowerCase() : ''
+          };
+        } else if (line && !line.startsWith('#') && currentMeta) {
+          const url = line;
+          const lowerUrl = url.toLowerCase();
+          const lowerGroup = currentMeta.groupTitle;
+
+          if (lowerUrl.includes('/movie/') || lowerGroup.includes('movie') || lowerGroup.includes('افلام') || lowerGroup.includes('أفلام')) {
+            movies.push({
+              id: 'mov-' + Date.now() + Math.random().toString(36).slice(2, 6),
+              title: currentMeta.name,
+              category: lowerGroup.includes('arab') || lowerGroup.includes('عرب') ? 'arabic' : 'action',
+              year: '2026',
+              rating: '8.2',
+              poster: currentMeta.poster,
+              streamUrl: url
+            });
+          } else if (lowerUrl.includes('/series/') || lowerGroup.includes('series') || lowerGroup.includes('مسلسل')) {
+            series.push({
+              id: 'ser-' + Date.now() + Math.random().toString(36).slice(2, 6),
+              title: currentMeta.name,
+              category: lowerGroup.includes('arab') || lowerGroup.includes('عرب') ? 'arabic' : 'foreign',
+              year: '2026',
+              rating: '8.5',
+              poster: currentMeta.poster,
+              episodes: [{ num: 1, title: 'الحلقة 1', streamUrl: url }]
+            });
+          } else {
+            let group = 'other';
+            if (currentMeta.name.toLowerCase().includes('bein') || lowerGroup.includes('bein')) group = 'bein';
+            else if (currentMeta.name.includes('ثمانية') || lowerGroup.includes('thamanyah')) group = 'thamanyah';
+
+            channels.push({
+              id: 'ch-' + Date.now() + Math.random().toString(36).slice(2, 6),
+              name: currentMeta.name,
+              brand: group === 'bein' ? 'beIN' : currentMeta.name,
+              badge: 'HD',
+              quality: 'FHD',
+              group,
+              streamUrl: url
+            });
+          }
+          addedCount++;
+          currentMeta = null;
         }
-      } catch (e) {
-        showToast('ابدأ تشغيل الفيديو أولاً لتفعيل الصورة المصغرة');
+      }
+
+      saveStorage();
+      renderAll();
+      showToast(`تم استيراد ${addedCount} عنصر بنجاح ✅`);
+    }
+
+    async function importM3UFromUrl() {
+      const url = document.getElementById('m3uUrlInput').value.trim();
+      if (!url) return showToast('أدخل رابط M3U أولاً');
+      showToast('جاري تحميل القائمة...');
+      try {
+        const res = await fetch(url);
+        const text = await res.text();
+        parseAndLoadM3U(text);
+      } catch (err) {
+        showToast('تعذر الجلب بسبب قيود المتصفح (CORS)، جرب رفع الملف مباشرة');
       }
     }
 
-    function switchTab(tabName) {
+    function importM3UFromFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => parseAndLoadM3U(e.target.result);
+      reader.readAsText(file);
+    }
+
+    // Manual Add & Edit
+    function toggleAddFormFields() {
+      const type = document.getElementById('addType').value;
+      const catSelect = document.getElementById('addCategory');
+      const posterWrap = document.getElementById('posterFieldWrap');
+
+      if (type === 'live') {
+        posterWrap.style.display = 'none';
+        catSelect.innerHTML = `
+          <option value="thamanyah">قنوات THAMANYAH</option>
+          <option value="bein">قنوات beIN SPORTS</option>
+          <option value="other">رياضة وعامة</option>
+        `;
+      } else if (type === 'movie') {
+        posterWrap.style.display = 'block';
+        catSelect.innerHTML = `
+          <option value="arabic">أفلام عربية</option>
+          <option value="action">أكشن وإثارة</option>
+          <option value="drama">دراما</option>
+        `;
+      } else {
+        posterWrap.style.display = 'block';
+        catSelect.innerHTML = `
+          <option value="arabic">مسلسلات عربية</option>
+          <option value="foreign">مسلسلات أجنبية</option>
+          <option value="turkish">مسلسلات تركية</option>
+        `;
+      }
+    }
+
+    function addManualItem() {
+      const type = document.getElementById('addType').value;
+      const title = document.getElementById('addTitle').value.trim();
+      const category = document.getElementById('addCategory').value;
+      const poster = document.getElementById('addPoster').value.trim();
+      const streamUrl = document.getElementById('addStreamUrl').value.trim();
+
+      if (!title) return showToast('يرجى إدخال الاسم');
+
+      if (type === 'live') {
+        channels.push({
+          id: 'ch-' + Date.now(),
+          name: title,
+          brand: category === 'bein' ? 'beIN' : title,
+          badge: 'HD',
+          quality: 'FHD',
+          group: category,
+          streamUrl
+        });
+      } else if (type === 'movie') {
+        movies.unshift({
+          id: 'mov-' + Date.now(),
+          title,
+          category,
+          year: '2026',
+          rating: '8.5',
+          poster,
+          streamUrl
+        });
+      } else {
+        series.unshift({
+          id: 'ser-' + Date.now(),
+          title,
+          category,
+          year: '2026',
+          rating: '8.8',
+          poster,
+          episodes: [{ num: 1, title: 'الحلقة 1', streamUrl }]
+        });
+      }
+
+      document.getElementById('addTitle').value = '';
+      document.getElementById('addPoster').value = '';
+      document.getElementById('addStreamUrl').value = '';
+      saveStorage();
+      renderAll();
+      showToast('تمت الإضافة بنجاح ✅');
+    }
+
+    function renderManageList() {
+      const container = document.getElementById('manageChannelsList');
+      container.innerHTML = channels.map(ch => `
+        <div class="manage-row">
+          <span><strong>${ch.name}</strong> ${ch.streamUrl ? '✅' : ''}</span>
+          <button class="btn-gold" style="flex:none; padding:4px 10px; font-size:11px;" onclick="openEditModal('${ch.id}')">تعديل</button>
+        </div>
+      `).join('');
+    }
+
+    function openEditModal(id) {
+      const ch = channels.find(c => c.id === id);
+      if (!ch) return;
+      document.getElementById('editId').value = ch.id;
+      document.getElementById('editName').value = ch.name;
+      document.getElementById('editUrl').value = ch.streamUrl || '';
+      document.getElementById('editOverlay').classList.add('open');
+    }
+
+    function closeEditModal() {
+      document.getElementById('editOverlay').classList.remove('open');
+    }
+
+    function saveEdit() {
+      const id = document.getElementById('editId').value;
+      const ch = channels.find(c => c.id === id);
+      if (ch) {
+        ch.name = document.getElementById('editName').value.trim() || ch.name;
+        ch.streamUrl = document.getElementById('editUrl').value.trim();
+        saveStorage();
+        renderAll();
+      }
+      closeEditModal();
+      showToast('تم الحفظ ✅');
+    }
+
+    // Navigation & Filtering
+    function switchTab(tab) {
+      activeTab = tab;
       document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
-      document.getElementById(`tab-${tabName}`).classList.add('active');
-
-      document.querySelectorAll('.nav-item').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabName);
-      });
-
-      if (tabName === 'favorites') renderFavorites();
-      if (tabName === 'home') renderHome();
-      if (tabName === 'settings') renderManageChannelsList();
+      document.getElementById(`tab-${tab}`).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      renderAll();
     }
 
     document.querySelectorAll('.nav-item').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    document.querySelectorAll('.cat-pill').forEach(btn => {
-      btn.addEventListener('click', () => filterByCategory(btn.dataset.cat));
+    document.querySelectorAll('#liveCategoryBar .cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        liveCat = btn.dataset.cat;
+        document.querySelectorAll('#liveCategoryBar .cat-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderLive();
+      });
+    });
+
+    document.querySelectorAll('#movieCategoryBar .cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        movieCat = btn.dataset.mcat;
+        document.querySelectorAll('#movieCategoryBar .cat-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderMovies();
+      });
+    });
+
+    document.querySelectorAll('#seriesCategoryBar .cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        seriesCat = btn.dataset.scat;
+        document.querySelectorAll('#seriesCategoryBar .cat-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderSeries();
+      });
     });
 
     document.getElementById('searchInput').addEventListener('input', (e) => {
       searchQuery = e.target.value;
-      if (!document.getElementById('tab-home').classList.contains('active')) {
-        switchTab('home');
-      }
-      renderHome();
+      renderAll();
     });
 
-    document.getElementById('quickFavBtn').addEventListener('click', () => {
-      switchTab('favorites');
-    });
+    function renderAll() {
+      updateCounters();
+      renderLive();
+      renderMovies();
+      renderSeries();
+      renderFavorites();
+      renderManageList();
+    }
 
-    saveAll();
-    renderHome();
-    renderManageChannelsList();
+    renderAll();
   </script>
 </body>
 </html>
