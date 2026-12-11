@@ -204,7 +204,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      padding: 4px 16px 12px;
+      padding: 12px 16px 12px;
     }
 
     .portal-stat-card {
@@ -569,6 +569,18 @@
       cursor: pointer;
     }
 
+    .btn-danger {
+      background: rgba(220, 38, 38, 0.16);
+      color: #FCA5A5;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
     /* Series Episodes Drawer */
     .series-hero {
       display: flex;
@@ -621,6 +633,20 @@
       color: var(--gold-light);
       font-size: 15px;
       margin-bottom: 8px;
+    }
+
+    .playlist-status-box {
+      background: #121216;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #D4D4DC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .form-group { margin-bottom: 10px; }
@@ -768,13 +794,6 @@
 
     <!-- 1. LIVE TV TAB -->
     <main id="tab-live" class="tab-view active">
-      <div class="categories-bar" id="liveCategoryBar">
-        <button class="cat-pill active" data-cat="all">جميع القنوات</button>
-        <button class="cat-pill" data-cat="bein">beIN SPORTS</button>
-        <button class="cat-pill" data-cat="thamanyah">THAMANYAH</button>
-        <button class="cat-pill" data-cat="other">رياضة وعامة</button>
-      </div>
-
       <!-- IBO Player Style Quick Access Cards -->
       <div class="portal-stats-bar">
         <div class="portal-stat-card" onclick="switchTab('live')">
@@ -842,9 +861,9 @@
     <section id="tab-settings" class="tab-view">
       <!-- M3U Playlist Importer -->
       <div class="info-card">
-        <h3>📥 استيراد ملف أو رابط M3U (IPTV)</h3>
+        <h3>📥 استيراد ملف أو رابط M3U / اشتراك</h3>
         <p style="font-size:12px; color:#A0A0AA; margin-bottom:10px;">
-          أدخل رابط قائمة M3U ليتم فرز القنوات والأفلام والمسلسلات تلقائياً:
+          يتم حفظ القائمة المستوردة تلقائياً ولا تُحذف عند إعادة تشغيل التطبيق:
         </p>
         <div class="form-group">
           <input type="url" id="m3uUrlInput" class="form-control" placeholder="http://example.com/get.php?username=..." dir="ltr" />
@@ -855,6 +874,11 @@
             رفع ملف .m3u
             <input type="file" id="m3uFileInput" accept=".m3u,.m3u8" style="display:none;" onchange="importM3UFromFile(event)" />
           </label>
+        </div>
+
+        <div class="playlist-status-box" id="importedPlaylistStatus">
+          <span id="importedPlaylistSummary">لا توجد قائمة مستوردة حالياً</span>
+          <button class="btn-danger" style="padding:6px 12px; font-size:11px;" onclick="deleteImportedPlaylist()">حذف القائمة</button>
         </div>
       </div>
 
@@ -1017,22 +1041,21 @@
   <div class="toast" id="toastMsg"></div>
 
   <script>
-    // Default Data
     const DEFAULT_CHANNELS = [
-      { id: 'bein-1', name: 'beIN SPORTS 1', brand: 'beIN', badge: '1', quality: '4K', group: 'bein', streamUrl: '' },
-      { id: 'bein-2', name: 'beIN SPORTS 2', brand: 'beIN', badge: '2', quality: 'FHD', group: 'bein', streamUrl: '' },
-      { id: 'bein-3', name: 'beIN SPORTS 3', brand: 'beIN', badge: '3', quality: 'FHD', group: 'bein', streamUrl: '' },
-      { id: 'bein-news', name: 'beIN SPORTS NEWS', brand: 'beIN', badge: 'NEWS', quality: 'HD', group: 'bein', streamUrl: '' },
-      { id: 'thamanyah-1', name: 'ثمانية 1', brand: 'ثمانية', badge: '1', quality: 'FHD', group: 'thamanyah', streamUrl: '' },
-      { id: 'thamanyah-2', name: 'ثمانية 2', brand: 'ثمانية', badge: '2', quality: 'FHD', group: 'thamanyah', streamUrl: '' },
-      { id: 'thamanyah-4k', name: 'ثمانية 4K', brand: 'ثمانية', badge: '4K', quality: '4K', group: 'thamanyah', streamUrl: '' },
-      { id: 'other-1', name: 'الرياضية 1', brand: 'رياضة', badge: 'HD', quality: 'HD', group: 'other', streamUrl: '' }
+      { id: 'bein-1', name: 'beIN SPORTS 1', brand: 'beIN', badge: '1', quality: '4K', group: 'bein', streamUrl: '', fromPlaylist: false },
+      { id: 'bein-2', name: 'beIN SPORTS 2', brand: 'beIN', badge: '2', quality: 'FHD', group: 'bein', streamUrl: '', fromPlaylist: false },
+      { id: 'bein-3', name: 'beIN SPORTS 3', brand: 'beIN', badge: '3', quality: 'FHD', group: 'bein', streamUrl: '', fromPlaylist: false },
+      { id: 'bein-news', name: 'beIN SPORTS NEWS', brand: 'beIN', badge: 'NEWS', quality: 'HD', group: 'bein', streamUrl: '', fromPlaylist: false },
+      { id: 'thamanyah-1', name: 'ثمانية 1', brand: 'ثمانية', badge: '1', quality: 'FHD', group: 'thamanyah', streamUrl: '', fromPlaylist: false },
+      { id: 'thamanyah-2', name: 'ثمانية 2', brand: 'ثمانية', badge: '2', quality: 'FHD', group: 'thamanyah', streamUrl: '', fromPlaylist: false },
+      { id: 'thamanyah-4k', name: 'ثمانية 4K', brand: 'ثمانية', badge: '4K', quality: '4K', group: 'thamanyah', streamUrl: '', fromPlaylist: false },
+      { id: 'other-1', name: 'الرياضية 1', brand: 'رياضة', badge: 'HD', quality: 'HD', group: 'other', streamUrl: '', fromPlaylist: false }
     ];
 
     const DEFAULT_MOVIES = [
-      { id: 'mov-1', title: 'فيلم تجريبي 1 (أضف رابطك)', category: 'action', year: '2026', rating: '8.5', poster: '', streamUrl: '' },
-      { id: 'mov-2', title: 'فيلم عربي مختار', category: 'arabic', year: '2025', rating: '8.1', poster: '', streamUrl: '' },
-      { id: 'mov-3', title: 'دراما وتشويق', category: 'drama', year: '2026', rating: '7.9', poster: '', streamUrl: '' }
+      { id: 'mov-1', title: 'فيلم تجريبي 1 (أضف رابطك)', category: 'action', year: '2026', rating: '8.5', poster: '', streamUrl: '', fromPlaylist: false },
+      { id: 'mov-2', title: 'فيلم عربي مختار', category: 'arabic', year: '2025', rating: '8.1', poster: '', streamUrl: '', fromPlaylist: false },
+      { id: 'mov-3', title: 'دراما وتشويق', category: 'drama', year: '2026', rating: '7.9', poster: '', streamUrl: '', fromPlaylist: false }
     ];
 
     const DEFAULT_SERIES = [
@@ -1043,6 +1066,7 @@
         year: '2026',
         rating: '9.0',
         poster: '',
+        fromPlaylist: false,
         episodes: [
           { num: 1, title: 'الحلقة 1', streamUrl: '' },
           { num: 2, title: 'الحلقة 2', streamUrl: '' }
@@ -1055,19 +1079,20 @@
         year: '2025',
         rating: '8.8',
         poster: '',
+        fromPlaylist: false,
         episodes: [
           { num: 1, title: 'الحلقة 1 - البداية', streamUrl: '' }
         ]
       }
     ];
 
-    let channels = JSON.parse(localStorage.getItem('abofahad_iptv_channels')) || DEFAULT_CHANNELS;
-    let movies = JSON.parse(localStorage.getItem('abofahad_iptv_movies')) || DEFAULT_MOVIES;
-    let series = JSON.parse(localStorage.getItem('abofahad_iptv_series')) || DEFAULT_SERIES;
+    let channels = JSON.parse(localStorage.getItem('abofahad_iptv_channels')) || DEFAULT_CHANNELS.map(x => ({ ...x }));
+    let movies = JSON.parse(localStorage.getItem('abofahad_iptv_movies')) || DEFAULT_MOVIES.map(x => ({ ...x }));
+    let series = JSON.parse(localStorage.getItem('abofahad_iptv_series')) || DEFAULT_SERIES.map(x => ({ ...x }));
     let favorites = JSON.parse(localStorage.getItem('abofahad_iptv_favs')) || ['bein-1', 'thamanyah-4k'];
+    let importedMeta = JSON.parse(localStorage.getItem('abofahad_iptv_imported_meta')) || null;
 
     let activeTab = 'live';
-    let liveCat = 'all';
     let movieCat = 'all';
     let seriesCat = 'all';
     let searchQuery = '';
@@ -1080,13 +1105,53 @@
       localStorage.setItem('abofahad_iptv_movies', JSON.stringify(movies));
       localStorage.setItem('abofahad_iptv_series', JSON.stringify(series));
       localStorage.setItem('abofahad_iptv_favs', JSON.stringify(favorites));
+      if (importedMeta) {
+        localStorage.setItem('abofahad_iptv_imported_meta', JSON.stringify(importedMeta));
+      } else {
+        localStorage.removeItem('abofahad_iptv_imported_meta');
+      }
       updateCounters();
+      updateImportedStatusUI();
     }
 
     function updateCounters() {
       document.getElementById('liveCountLabel').textContent = `${channels.length} قناة`;
       document.getElementById('moviesCountLabel').textContent = `${movies.length} فيلم`;
       document.getElementById('seriesCountLabel').textContent = `${series.length} مسلسل`;
+    }
+
+    function updateImportedStatusUI() {
+      const summaryEl = document.getElementById('importedPlaylistSummary');
+      if (!summaryEl) return;
+      const importedCh = channels.filter(c => c.fromPlaylist).length;
+      const importedMov = movies.filter(m => m.fromPlaylist).length;
+      const importedSer = series.filter(s => s.fromPlaylist).length;
+      const total = importedCh + importedMov + importedSer;
+
+      if (total > 0 || importedMeta) {
+        const sourceLabel = importedMeta?.source || 'قائمة مستوردة';
+        summaryEl.textContent = `${sourceLabel} (${total} عنصر محفوظ)`;
+      } else {
+        summaryEl.textContent = 'لا توجد قائمة مستوردة حالياً';
+      }
+    }
+
+    function deleteImportedPlaylist() {
+      const removedIds = new Set([
+        ...channels.filter(c => c.fromPlaylist).map(c => c.id),
+        ...movies.filter(m => m.fromPlaylist).map(m => m.id),
+        ...series.filter(s => s.fromPlaylist).map(s => s.id)
+      ]);
+
+      channels = channels.filter(c => !c.fromPlaylist);
+      movies = movies.filter(m => !m.fromPlaylist);
+      series = series.filter(s => !s.fromPlaylist);
+      favorites = favorites.filter(id => !removedIds.has(id));
+      importedMeta = null;
+
+      saveStorage();
+      renderAll();
+      showToast('تم حذف القائمة المستوردة ✅');
     }
 
     function showToast(msg) {
@@ -1125,7 +1190,6 @@
 
       let html = '';
       groups.forEach(g => {
-        if (liveCat !== 'all' && liveCat !== g.key) return;
         let list = channels.filter(c => c.group === g.key);
         if (q) list = list.filter(c => c.name.toLowerCase().includes(q));
         if (list.length === 0) return;
@@ -1349,7 +1413,7 @@
     }
 
     // M3U Parser (Auto-splits Live Channels, Movies, and Series)
-    function parseAndLoadM3U(m3uText) {
+    function parseAndLoadM3U(m3uText, sourceName = 'قائمة M3U') {
       const lines = m3uText.split(/\r?\n/);
       let currentMeta = null;
       let addedCount = 0;
@@ -1378,7 +1442,8 @@
               year: '2026',
               rating: '8.2',
               poster: currentMeta.poster,
-              streamUrl: url
+              streamUrl: url,
+              fromPlaylist: true
             });
           } else if (lowerUrl.includes('/series/') || lowerGroup.includes('series') || lowerGroup.includes('مسلسل')) {
             series.push({
@@ -1388,6 +1453,7 @@
               year: '2026',
               rating: '8.5',
               poster: currentMeta.poster,
+              fromPlaylist: true,
               episodes: [{ num: 1, title: 'الحلقة 1', streamUrl: url }]
             });
           } else {
@@ -1402,7 +1468,8 @@
               badge: 'HD',
               quality: 'FHD',
               group,
-              streamUrl: url
+              streamUrl: url,
+              fromPlaylist: true
             });
           }
           addedCount++;
@@ -1410,9 +1477,13 @@
         }
       }
 
+      if (addedCount > 0) {
+        importedMeta = { source: sourceName, updatedAt: new Date().toISOString() };
+      }
+
       saveStorage();
       renderAll();
-      showToast(`تم استيراد ${addedCount} عنصر بنجاح ✅`);
+      showToast(`تم استيراد وحفظ ${addedCount} عنصر ✅`);
     }
 
     async function importM3UFromUrl() {
@@ -1421,13 +1492,12 @@
 
       showToast('جاري تحميل القائمة...');
 
-      // 1. محاولة الجلب المباشر
       try {
         const directRes = await fetch(url, { cache: 'no-store' });
         if (directRes.ok) {
           const text = await directRes.text();
           if (text.includes('#EXTM3U') || text.includes('#EXTINF')) {
-            parseAndLoadM3U(text);
+            parseAndLoadM3U(text, url);
             return;
           }
         }
@@ -1435,7 +1505,6 @@
         console.warn('Direct fetch blocked by CORS, trying fallback proxy...', e);
       }
 
-      // 2. محاولة الجلب عبر بروكسي بديل عند حظر CORS
       const proxyUrls = [
         `https://corsproxy.io/?${encodeURIComponent(url)}`,
         `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`
@@ -1447,7 +1516,7 @@
           if (proxyRes.ok) {
             const text = await proxyRes.text();
             if (text.includes('#EXTM3U') || text.includes('#EXTINF')) {
-              parseAndLoadM3U(text);
+              parseAndLoadM3U(text, url);
               return;
             }
           }
@@ -1456,7 +1525,6 @@
         }
       }
 
-      // 3. في حال فشل جميع المحاولات
       showToast('تعذر الجلب من الرابط الخارجي، ارفع ملف .m3u مباشرة أو ضعه في المستودع');
     }
 
@@ -1464,7 +1532,7 @@
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => parseAndLoadM3U(e.target.result);
+      reader.onload = (e) => parseAndLoadM3U(e.target.result, file.name);
       reader.readAsText(file);
     }
 
@@ -1515,7 +1583,8 @@
           badge: 'HD',
           quality: 'FHD',
           group: category,
-          streamUrl
+          streamUrl,
+          fromPlaylist: false
         });
       } else if (type === 'movie') {
         movies.unshift({
@@ -1525,7 +1594,8 @@
           year: '2026',
           rating: '8.5',
           poster,
-          streamUrl
+          streamUrl,
+          fromPlaylist: false
         });
       } else {
         series.unshift({
@@ -1535,6 +1605,7 @@
           year: '2026',
           rating: '8.8',
           poster,
+          fromPlaylist: false,
           episodes: [{ num: 1, title: 'الحلقة 1', streamUrl }]
         });
       }
@@ -1544,7 +1615,7 @@
       document.getElementById('addStreamUrl').value = '';
       saveStorage();
       renderAll();
-      showToast('تمت الإضافة بنجاح ✅');
+      showToast('تمت الإضافة وحفظها ✅');
     }
 
     function renderManageList() {
@@ -1596,15 +1667,6 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    document.querySelectorAll('#liveCategoryBar .cat-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        liveCat = btn.dataset.cat;
-        document.querySelectorAll('#liveCategoryBar .cat-pill').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderLive();
-      });
-    });
-
     document.querySelectorAll('#movieCategoryBar .cat-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         movieCat = btn.dataset.mcat;
@@ -1630,6 +1692,7 @@
 
     function renderAll() {
       updateCounters();
+      updateImportedStatusUI();
       renderLive();
       renderMovies();
       renderSeries();
