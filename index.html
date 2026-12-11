@@ -79,13 +79,21 @@
     }
 
     .brand-logo-box {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      filter: drop-shadow(0 4px 10px rgba(212, 175, 55, 0.35));
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.16), rgba(16, 16, 20, 0.9));
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.22), inset 0 1px 1px rgba(255, 243, 184, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .brand-logo-box:active {
+      transform: scale(0.95);
     }
 
     .brand-title-wrap {
@@ -743,18 +751,36 @@
     <!-- Top Header -->
     <header class="top-header">
       <div class="brand-row">
-        <div class="brand-logo-box">
-          <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
+        <div class="brand-logo-box" title="ABO FAHAD IPTV">
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="goldGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFF2B2"/>
-                <stop offset="50%" stop-color="#D4AF37"/>
-                <stop offset="100%" stop-color="#8C6614"/>
+              <linearGradient id="royalGold" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF6C4"/>
+                <stop offset="45%" stop-color="#E5BE4B"/>
+                <stop offset="100%" stop-color="#9A7116"/>
+              </linearGradient>
+              <linearGradient id="innerScreen" x1="14" y1="20" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#221D11"/>
+                <stop offset="100%" stop-color="#0D0D10"/>
               </linearGradient>
             </defs>
-            <path d="M22 10L32 20L42 10" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
-            <rect x="10" y="20" width="44" height="32" rx="9" stroke="url(#goldGrad)" stroke-width="4.5"/>
-            <path d="M27 29L41 36L27 43V29Z" fill="url(#goldGrad)"/>
+
+            <!-- التاج الملكي العلوي -->
+            <path d="M18 18L22 9L32 15L42 9L46 18H18Z" fill="url(#royalGold)"/>
+            <circle cx="32" cy="7.5" r="2.2" fill="#FFF8D6"/>
+
+            <!-- إطار الشاشة الرئيسي -->
+            <rect x="10" y="19" width="44" height="31" rx="10" fill="url(#innerScreen)" stroke="url(#royalGold)" stroke-width="3.6"/>
+
+            <!-- خط داخلي جمالي للشاشة -->
+            <rect x="14.5" y="23.5" width="35" height="22" rx="6.5" stroke="rgba(252,229,136,0.25)" stroke-width="1.2"/>
+
+            <!-- مثلث التشغيل الذهبي -->
+            <path d="M28.5 27.8L40.5 34.5L28.5 41.2V27.8Z" fill="url(#royalGold)"/>
+
+            <!-- قاعدة التلفاز الذهبية -->
+            <path d="M23 55H41" stroke="url(#royalGold)" stroke-width="3.6" stroke-linecap="round"/>
+            <path d="M32 50V55" stroke="url(#royalGold)" stroke-width="3.2" stroke-linecap="round"/>
           </svg>
         </div>
 
