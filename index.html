@@ -13,7 +13,7 @@
   <link id="faviconLink" rel="icon" type="image/png" />
   <link id="manifestLink" rel="manifest" />
 
-  <title>ABO FAHAD IPTV | قنوات • أفلام • مسلسلات</title>
+  <title id="pageTitle">ABO FAHAD IPTV | قنوات • أفلام • مسلسلات</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -47,7 +47,7 @@
     body {
       background-color: #030303;
       color: var(--text-white);
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Cairo', 'Montserrat', sans-serif;
       min-height: 100vh;
       display: flex;
       justify-content: center;
@@ -143,11 +143,15 @@
       background: #1A1A1E;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 21px;
-      padding: 0 16px 0 42px;
+      padding: 0 42px 0 16px;
       color: #FFFFFF;
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Cairo', 'Montserrat', sans-serif;
       font-size: 13px;
       outline: none;
+    }
+
+    html[dir="ltr"] .search-input {
+      padding: 0 16px 0 42px;
     }
 
     .search-input:focus {
@@ -156,11 +160,16 @@
 
     .search-icon {
       position: absolute;
-      left: 14px;
+      right: 14px;
       top: 50%;
       transform: translateY(-50%);
       color: #A0A0AA;
       pointer-events: none;
+    }
+
+    html[dir="ltr"] .search-icon {
+      right: auto;
+      left: 14px;
     }
 
     /* Dynamic Categories Bar (for Live, Movies, Series) */
@@ -178,7 +187,7 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       background: #17171B;
       color: #D4D4DC;
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Cairo', 'Montserrat', sans-serif;
       font-size: 12px;
       font-weight: 700;
       padding: 6px 14px;
@@ -319,6 +328,16 @@
       color: var(--gold-light);
     }
 
+    html[dir="ltr"] .card-fav-dot {
+      left: auto;
+      right: 5px;
+    }
+
+    html[dir="ltr"] .card-group-tag {
+      right: auto;
+      left: 6px;
+    }
+
     .channel-logo-img {
       width: 44px;
       height: 44px;
@@ -427,6 +446,12 @@
       font-weight: 900;
       padding: 1px 5px;
       border-radius: 4px;
+    }
+
+    html[dir="ltr"] .vod-rating-badge,
+    html[dir="ltr"] .vod-year-badge {
+      right: auto;
+      left: 6px;
     }
 
     .vod-info {
@@ -544,7 +569,7 @@
       border: none;
       border-radius: 11px;
       padding: 10px 14px;
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Cairo', 'Montserrat', sans-serif;
       font-weight: 800;
       font-size: 13px;
       cursor: pointer;
@@ -556,7 +581,7 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 11px;
       padding: 10px 14px;
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Cairo', 'Montserrat', sans-serif;
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
@@ -568,10 +593,11 @@
       border: 1px solid rgba(248, 113, 113, 0.4);
       border-radius: 11px;
       padding: 8px 12px;
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Cairo', 'Montserrat', sans-serif;
       font-weight: 800;
       font-size: 12px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     /* Series Episodes Drawer */
@@ -628,6 +654,32 @@
       margin-bottom: 8px;
     }
 
+    .lang-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .lang-option-btn {
+      background: #121216;
+      color: #D4D4DC;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-family: 'Cairo', 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-option-btn.active {
+      background: var(--gold-gradient);
+      color: #090909;
+      border-color: transparent;
+    }
+
     .playlist-status-box {
       background: #121216;
       border: 1px solid rgba(212, 175, 55, 0.18);
@@ -667,7 +719,7 @@
       border-radius: 10px;
       padding: 9px 12px;
       color: #FFF;
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Cairo', 'Montserrat', sans-serif;
       font-size: 13px;
       outline: none;
     }
@@ -698,7 +750,7 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Cairo', 'Montserrat', sans-serif;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
@@ -740,6 +792,8 @@
       border-radius: 99px;
       z-index: 2000;
       transition: transform 0.3s ease;
+      max-width: 90%;
+      text-align: center;
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
   </style>
@@ -766,10 +820,10 @@
 
         <div class="brand-title-wrap">
           <h1 class="brand-title">ABO FAHAD IPTV</h1>
-          <div class="brand-subtitle">قنوات مباشرة • أفلام • مسلسلات</div>
+          <div class="brand-subtitle" data-i18n="brandSubtitle">قنوات مباشرة • أفلام • مسلسلات</div>
         </div>
 
-        <button class="icon-btn" onclick="switchTab('settings')" title="إضافة اشتراك M3U">
+        <button class="icon-btn" id="headerAddBtn" onclick="switchTab('settings')" title="إضافة اشتراك M3U">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -792,17 +846,17 @@
       <div class="portal-stats-bar">
         <div class="portal-stat-card" onclick="switchTab('live')">
           <div class="portal-stat-icon">📡</div>
-          <div class="portal-stat-title">البث المباشر</div>
+          <div class="portal-stat-title" data-i18n="liveCardTitle">البث المباشر</div>
           <div class="portal-stat-count" id="liveCountLabel">0 قناة</div>
         </div>
         <div class="portal-stat-card" onclick="switchTab('movies')">
           <div class="portal-stat-icon">🎬</div>
-          <div class="portal-stat-title">الأفلام</div>
+          <div class="portal-stat-title" data-i18n="moviesCardTitle">الأفلام</div>
           <div class="portal-stat-count" id="moviesCountLabel">0 فيلم</div>
         </div>
         <div class="portal-stat-card" onclick="switchTab('series')">
           <div class="portal-stat-icon">📺</div>
-          <div class="portal-stat-title">المسلسلات</div>
+          <div class="portal-stat-title" data-i18n="seriesCardTitle">المسلسلات</div>
           <div class="portal-stat-count" id="seriesCountLabel">0 مسلسل</div>
         </div>
       </div>
@@ -817,7 +871,7 @@
         </div>
         <div class="channels-grid" id="liveChannelsGrid"></div>
         <div class="load-more-wrap" id="liveLoadMoreWrap" style="display:none;">
-          <button class="btn-dark" onclick="loadMoreLive()">عرض المزيد من القنوات</button>
+          <button class="btn-dark" onclick="loadMoreLive()" data-i18n="loadMoreLive">عرض المزيد من القنوات</button>
         </div>
       </div>
     </main>
@@ -827,7 +881,7 @@
       <div class="categories-bar" id="movieDynamicCategories"></div>
       <div class="vod-grid" id="moviesGrid"></div>
       <div class="load-more-wrap" id="moviesLoadMoreWrap" style="display:none;">
-        <button class="btn-dark" onclick="loadMoreMovies()">عرض المزيد من الأفلام</button>
+        <button class="btn-dark" onclick="loadMoreMovies()" data-i18n="loadMoreMovies">عرض المزيد من الأفلام</button>
       </div>
     </section>
 
@@ -836,7 +890,7 @@
       <div class="categories-bar" id="seriesDynamicCategories"></div>
       <div class="vod-grid" id="seriesGrid"></div>
       <div class="load-more-wrap" id="seriesLoadMoreWrap" style="display:none;">
-        <button class="btn-dark" onclick="loadMoreSeries()">عرض المزيد من المسلسلات</button>
+        <button class="btn-dark" onclick="loadMoreSeries()" data-i18n="loadMoreSeries">عرض المزيد من المسلسلات</button>
       </div>
     </section>
 
@@ -844,7 +898,7 @@
     <section id="tab-favorites" class="tab-view">
       <div class="channel-section">
         <div class="section-header">
-          <h2 class="section-title">القنوات المفضلة ⭐</h2>
+          <h2 class="section-title" data-i18n="favChannelsTitle">القنوات المفضلة ⭐</h2>
           <div class="section-divider"></div>
         </div>
         <div id="favChannelsGrid" class="channels-grid"></div>
@@ -852,7 +906,7 @@
 
       <div class="channel-section">
         <div class="section-header">
-          <h2 class="section-title">الأفلام والمسلسلات المفضلة 🎬</h2>
+          <h2 class="section-title" data-i18n="favVodTitle">الأفلام والمسلسلات المفضلة 🎬</h2>
           <div class="section-divider"></div>
         </div>
         <div id="favVodGrid" class="vod-grid" style="padding:0;"></div>
@@ -861,32 +915,44 @@
 
     <!-- 5. SETTINGS & PLAYLIST IMPORT TAB -->
     <section id="tab-settings" class="tab-view">
+      <!-- Language Switcher Card -->
+      <div class="info-card">
+        <h3 data-i18n="langTitle">🌐 لغة التطبيق / App Language</h3>
+        <p style="font-size:12px; color:#A0A0AA;" data-i18n="langDesc">
+          اختر لغة واجهة التطبيق والاتجاه المناسب لك:
+        </p>
+        <div class="lang-switcher">
+          <button class="lang-option-btn active" id="langBtnAr" onclick="setLanguage('ar')">العربية</button>
+          <button class="lang-option-btn" id="langBtnEn" onclick="setLanguage('en')">English</button>
+        </div>
+      </div>
+
       <!-- M3U Playlist Importer -->
       <div class="info-card">
-        <h3>📥 استيراد اشتراك أو رابط M3U</h3>
-        <p style="font-size:12px; color:#A0A0AA; margin-bottom:10px;">
+        <h3 data-i18n="importTitle">📥 استيراد اشتراك أو رابط M3U</h3>
+        <p style="font-size:12px; color:#A0A0AA; margin-bottom:10px;" data-i18n="importDesc">
           يتم تقسيم القنوات والأفلام والمسلسلات حسب باقات الاشتراك وحفظها تلقائياً عند إغلاق أو إعادة تشغيل التطبيق:
         </p>
         <div class="form-group">
           <input type="url" id="m3uUrlInput" class="form-control" placeholder="http://example.com/get.php?username=..." dir="ltr" />
         </div>
         <div style="display:flex; gap:8px;">
-          <button class="btn-gold" onclick="importM3UFromUrl()">تحميل الاشتراك</button>
+          <button class="btn-gold" onclick="importM3UFromUrl()" data-i18n="loadPlaylistBtn">تحميل الاشتراك</button>
           <label class="btn-dark" style="text-align:center; cursor:pointer;">
-            رفع ملف .m3u
+            <span data-i18n="uploadM3uBtn">رفع ملف .m3u</span>
             <input type="file" id="m3uFileInput" accept=".m3u,.m3u8" style="display:none;" onchange="importM3UFromFile(event)" />
           </label>
         </div>
 
         <div class="playlist-status-box">
           <span id="importedPlaylistSummary">لا توجد قائمة مستوردة حالياً</span>
-          <button class="btn-danger" onclick="deleteImportedPlaylist()">حذف القائمة</button>
+          <button class="btn-danger" onclick="deleteImportedPlaylist()" data-i18n="deletePlaylistBtn">حذف القائمة</button>
         </div>
       </div>
 
       <!-- Design Credits Card -->
       <div class="copyright-card">
-        <div class="copyright-text">حقوق التصميم : ابو فهد 0554727575</div>
+        <div class="copyright-text" data-i18n="copyrightText">حقوق التصميم : ابو فهد 0554727575</div>
       </div>
     </section>
 
@@ -897,7 +963,7 @@
           <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
           <polyline points="17 2 12 7 7 2"></polyline>
         </svg>
-        <span>القنوات</span>
+        <span data-i18n="navLive">القنوات</span>
       </button>
 
       <button class="nav-item" data-tab="movies">
@@ -907,7 +973,7 @@
           <line x1="17" y1="2" x2="17" y2="22"></line>
           <line x1="2" y1="12" x2="22" y2="12"></line>
         </svg>
-        <span>الأفلام</span>
+        <span data-i18n="navMovies">الأفلام</span>
       </button>
 
       <button class="nav-item" data-tab="series">
@@ -916,14 +982,14 @@
           <polyline points="2 17 12 22 22 17"></polyline>
           <polyline points="2 12 12 17 22 12"></polyline>
         </svg>
-        <span>المسلسلات</span>
+        <span data-i18n="navSeries">المسلسلات</span>
       </button>
 
       <button class="nav-item" data-tab="favorites">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
         </svg>
-        <span>المفضلة</span>
+        <span data-i18n="navFavorites">المفضلة</span>
       </button>
 
       <button class="nav-item" data-tab="settings">
@@ -931,7 +997,7 @@
           <circle cx="12" cy="12" r="3"/>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
         </svg>
-        <span>الإعدادات</span>
+        <span data-i18n="navSettings">الإعدادات</span>
       </button>
     </nav>
   </div>
@@ -940,17 +1006,17 @@
   <div class="modal-overlay" id="playerOverlay">
     <div class="modal-box">
       <div class="modal-top-bar">
-        <span class="modal-title" id="playerTitle">المشغل</span>
+        <span class="modal-title" id="playerTitle" data-i18n="playerDefaultTitle">المشغل</span>
         <button class="modal-close-btn" onclick="closePlayer()">✕</button>
       </div>
       <div class="video-wrapper">
         <video id="hlsVideo" controls playsinline webkit-playsinline autoplay></video>
       </div>
       <div class="player-controls-bar">
-        <div class="stream-status-text" id="streamStatusText">جاري التحميل...</div>
+        <div class="stream-status-text" id="streamStatusText" data-i18n="loadingStream">جاري التحميل...</div>
         <div class="player-actions">
           <button class="btn-gold" id="playerFavBtn" onclick="toggleCurrentFav()">⭐ إضافة للمفضلة</button>
-          <button class="btn-dark" onclick="enablePiP()">صورة داخل صورة</button>
+          <button class="btn-dark" onclick="enablePiP()" data-i18n="pipBtn">صورة داخل صورة</button>
         </div>
       </div>
     </div>
@@ -960,7 +1026,7 @@
   <div class="modal-overlay" id="seriesOverlay">
     <div class="modal-box">
       <div class="modal-top-bar">
-        <span class="modal-title" id="seriesModalTitle">تفاصيل المسلسل</span>
+        <span class="modal-title" id="seriesModalTitle" data-i18n="seriesModalDefaultTitle">تفاصيل المسلسل</span>
         <button class="modal-close-btn" onclick="closeSeriesModal()">✕</button>
       </div>
       <div class="series-hero">
@@ -978,6 +1044,194 @@
   <div class="toast" id="toastMsg"></div>
 
   <script>
+    const TRANSLATIONS = {
+      ar: {
+        pageTitle: 'ABO FAHAD IPTV | قنوات • أفلام • مسلسلات',
+        brandSubtitle: 'قنوات مباشرة • أفلام • مسلسلات',
+        addBtnTitle: 'إضافة اشتراك M3U',
+        searchPlaceholder: 'ابحث عن قناة، فيلم، أو مسلسل...',
+        liveCardTitle: 'البث المباشر',
+        moviesCardTitle: 'الأفلام',
+        seriesCardTitle: 'المسلسلات',
+        channelUnit: (n) => `${n} قناة`,
+        movieUnit: (n) => `${n} فيلم`,
+        seriesUnit: (n) => `${n} مسلسل`,
+        allChannelsTitle: 'جميع القنوات',
+        allFilter: (n) => `الكل (${n})`,
+        defaultLiveGroup: 'قنوات عامة',
+        defaultMovieGroup: 'أفلام',
+        defaultSeriesGroup: 'مسلسلات',
+        defaultGroup: 'عام',
+        loadMoreLive: 'عرض المزيد من القنوات',
+        loadMoreMovies: 'عرض المزيد من الأفلام',
+        loadMoreSeries: 'عرض المزيد من المسلسلات',
+        emptyLive: 'لا توجد قنوات حالياً. أضف رابط الاشتراك أو ملف M3U من الإعدادات.',
+        emptyMovies: 'لا توجد أفلام متاحة حالياً.',
+        emptySeries: 'لا توجد مسلسلات متاحة حالياً.',
+        favChannelsTitle: 'القنوات المفضلة ⭐',
+        favVodTitle: 'الأفلام والمسلسلات المفضلة 🎬',
+        emptyFavChannels: 'لا توجد قنوات مفضلة',
+        emptyFavVod: 'لا توجد أفلام أو مسلسلات مفضلة',
+        movieTypeLabel: 'فيلم',
+        episodesCountLabel: (n) => `${n} حلقات`,
+        langTitle: '🌐 لغة التطبيق / App Language',
+        langDesc: 'اختر لغة واجهة التطبيق والاتجاه المناسب لك:',
+        importTitle: '📥 استيراد اشتراك أو رابط M3U',
+        importDesc: 'يتم تقسيم القنوات والأفلام والمسلسلات حسب باقات الاشتراك وحفظها تلقائياً عند إغلاق أو إعادة تشغيل التطبيق:',
+        loadPlaylistBtn: 'تحميل الاشتراك',
+        uploadM3uBtn: 'رفع ملف .m3u',
+        noPlaylistSummary: 'لا توجد قائمة مستوردة حالياً',
+        savedPlaylistSummary: (src, total) => `${src} (${total} عنصر محفوظ)`,
+        defaultSavedPlaylist: 'اشتراك محفوظ',
+        deletePlaylistBtn: 'حذف القائمة',
+        copyrightText: 'حقوق التصميم : ابو فهد 0554727575',
+        navLive: 'القنوات',
+        navMovies: 'الأفلام',
+        navSeries: 'المسلسلات',
+        navFavorites: 'المفضلة',
+        navSettings: 'الإعدادات',
+        playerDefaultTitle: 'المشغل',
+        loadingStream: 'جاري التحميل...',
+        noStreamUrl: 'رابط البث غير متوفر.',
+        playingStream: 'جاري تشغيل البث...',
+        streamPlayingNow: 'يعمل الآن',
+        addToFav: '⭐ إضافة للمفضلة',
+        inFav: '★ في المفضلة',
+        favShort: '⭐ مفضلة',
+        pipBtn: 'صورة داخل صورة',
+        pipHint: 'ابدأ التشغيل أولاً',
+        seriesModalDefaultTitle: 'تفاصيل المسلسل',
+        seriesMetaText: (grp, count) => `الباقة: ${grp} • ${count} حلقات`,
+        watchEpisodeBtn: 'تشغيل',
+        untitledItem: 'بدون اسم',
+        defaultPlaylistSource: 'اشتراك M3U',
+        storageQuotaWarning: 'تنبيه: القائمة كبيرة جداً، تم حفظ الجزء الأساسي',
+        playlistDeletedToast: 'تم حذف القائمة بالكامل ✅',
+        enterM3uUrlToast: 'أدخل رابط M3U أولاً',
+        loadingPlaylistToast: 'جاري تحميل الاشتراك...',
+        proxyFailedToast: 'تعذر الجلب من الرابط الخارجي، ارفع ملف .m3u مباشرة',
+        importedCountToast: (n) => `تم استيراد ${n} عنصر وتقسيم الباقات ✅`,
+        langSwitchedToast: 'تم التبديل إلى اللغة العربية ✅'
+      },
+      en: {
+        pageTitle: 'ABO FAHAD IPTV | Live TV • Movies • Series',
+        brandSubtitle: 'Live TV • Movies • Series',
+        addBtnTitle: 'Add M3U Subscription',
+        searchPlaceholder: 'Search channel, movie, or series...',
+        liveCardTitle: 'Live TV',
+        moviesCardTitle: 'Movies',
+        seriesCardTitle: 'Series',
+        channelUnit: (n) => `${n} Channels`,
+        movieUnit: (n) => `${n} Movies`,
+        seriesUnit: (n) => `${n} Series`,
+        allChannelsTitle: 'All Channels',
+        allFilter: (n) => `All (${n})`,
+        defaultLiveGroup: 'General TV',
+        defaultMovieGroup: 'Movies',
+        defaultSeriesGroup: 'Series',
+        defaultGroup: 'General',
+        loadMoreLive: 'Load More Channels',
+        loadMoreMovies: 'Load More Movies',
+        loadMoreSeries: 'Load More Series',
+        emptyLive: 'No channels yet. Add an M3U URL or file from Settings.',
+        emptyMovies: 'No movies available right now.',
+        emptySeries: 'No series available right now.',
+        favChannelsTitle: 'Favorite Channels ⭐',
+        favVodTitle: 'Favorite Movies & Series 🎬',
+        emptyFavChannels: 'No favorite channels',
+        emptyFavVod: 'No favorite movies or series',
+        movieTypeLabel: 'Movie',
+        episodesCountLabel: (n) => `${n} Episodes`,
+        langTitle: '🌐 App Language / لغة التطبيق',
+        langDesc: 'Choose your preferred interface language and layout direction:',
+        importTitle: '📥 Import M3U Playlist or URL',
+        importDesc: 'Channels, movies, and series are sorted into subscription groups and saved automatically across app restarts:',
+        loadPlaylistBtn: 'Load Playlist',
+        uploadM3uBtn: 'Upload .m3u',
+        noPlaylistSummary: 'No imported playlist currently',
+        savedPlaylistSummary: (src, total) => `${src} (${total} items saved)`,
+        defaultSavedPlaylist: 'Saved Subscription',
+        deletePlaylistBtn: 'Delete List',
+        copyrightText: 'Designed by : Abo Fahad 0554727575',
+        navLive: 'Live TV',
+        navMovies: 'Movies',
+        navSeries: 'Series',
+        navFavorites: 'Favorites',
+        navSettings: 'Settings',
+        playerDefaultTitle: 'Player',
+        loadingStream: 'Loading...',
+        noStreamUrl: 'Stream URL is unavailable.',
+        playingStream: 'Starting stream...',
+        streamPlayingNow: 'Playing now',
+        addToFav: '⭐ Add to Favorites',
+        inFav: '★ In Favorites',
+        favShort: '⭐ Favorite',
+        pipBtn: 'Picture in Picture',
+        pipHint: 'Start playback first',
+        seriesModalDefaultTitle: 'Series Details',
+        seriesMetaText: (grp, count) => `Group: ${grp} • ${count} Episodes`,
+        watchEpisodeBtn: 'Play',
+        untitledItem: 'Untitled',
+        defaultPlaylistSource: 'M3U Subscription',
+        storageQuotaWarning: 'Notice: Large playlist, core items saved',
+        playlistDeletedToast: 'Playlist deleted completely ✅',
+        enterM3uUrlToast: 'Enter an M3U URL first',
+        loadingPlaylistToast: 'Loading subscription...',
+        proxyFailedToast: 'Could not fetch external URL, upload a .m3u file directly',
+        importedCountToast: (n) => `Imported ${n} items and grouped categories ✅`,
+        langSwitchedToast: 'Switched to English ✅'
+      }
+    };
+
+    let currentLang = localStorage.getItem('abofahad_iptv_lang') || 'ar';
+    if (!TRANSLATIONS[currentLang]) currentLang = 'ar';
+
+    function t(key, ...args) {
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.ar;
+      const val = dict[key];
+      if (typeof val === 'function') return val(...args);
+      return val !== undefined ? val : key;
+    }
+
+    function applyLanguageUI(showToastAfter = false) {
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'en' ? 'ltr' : 'rtl';
+      document.getElementById('pageTitle').textContent = t('pageTitle');
+      document.getElementById('headerAddBtn').title = t('addBtnTitle');
+      document.getElementById('searchInput').placeholder = t('searchPlaceholder');
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        el.textContent = t(k);
+      });
+
+      document.getElementById('langBtnAr').classList.toggle('active', currentLang === 'ar');
+      document.getElementById('langBtnEn').classList.toggle('active', currentLang === 'en');
+
+      updatePlayerFavBtn();
+      if (currentSeriesItem) {
+        const isFav = favorites.includes(currentSeriesItem.id);
+        document.getElementById('seriesFavBtn').textContent = isFav ? t('inFav') : t('addToFav');
+        document.getElementById('seriesModalMeta').textContent = t(
+          'seriesMetaText',
+          currentSeriesItem.group || t('defaultSeriesGroup'),
+          currentSeriesItem.episodes.length
+        );
+      }
+
+      renderAll();
+      if (showToastAfter) {
+        showToast(t('langSwitchedToast'));
+      }
+    }
+
+    function setLanguage(lang) {
+      if (!TRANSLATIONS[lang]) return;
+      currentLang = lang;
+      localStorage.setItem('abofahad_iptv_lang', lang);
+      applyLanguageUI(true);
+    }
+
     function generateTvIconPng(size = 512) {
       const canvas = document.createElement('canvas');
       canvas.width = size;
@@ -1100,16 +1354,16 @@
         }
       } catch (e) {
         console.warn('Storage quota exceeded:', e);
-        showToast('تنبيه: القائمة كبيرة جداً، تم حفظ الجزء الأساسي');
+        showToast(t('storageQuotaWarning'));
       }
       updateCounters();
       updateImportedStatusUI();
     }
 
     function updateCounters() {
-      document.getElementById('liveCountLabel').textContent = `${channels.length} قناة`;
-      document.getElementById('moviesCountLabel').textContent = `${movies.length} فيلم`;
-      document.getElementById('seriesCountLabel').textContent = `${series.length} مسلسل`;
+      document.getElementById('liveCountLabel').textContent = t('channelUnit', channels.length);
+      document.getElementById('moviesCountLabel').textContent = t('movieUnit', movies.length);
+      document.getElementById('seriesCountLabel').textContent = t('seriesUnit', series.length);
     }
 
     function updateImportedStatusUI() {
@@ -1117,10 +1371,10 @@
       if (!summaryEl) return;
       const total = channels.length + movies.length + series.length;
       if (total > 0 || importedMeta) {
-        const label = importedMeta?.source || 'اشتراك محفوظ';
-        summaryEl.textContent = `${label} (${total} عنصر محفوظ)`;
+        const label = importedMeta?.source || t('defaultSavedPlaylist');
+        summaryEl.textContent = t('savedPlaylistSummary', label, total);
       } else {
-        summaryEl.textContent = 'لا توجد قائمة مستوردة حالياً';
+        summaryEl.textContent = t('noPlaylistSummary');
       }
     }
 
@@ -1141,14 +1395,14 @@
       localStorage.removeItem('abofahad_iptv_imported_meta');
 
       renderAll();
-      showToast('تم حذف القائمة بالكامل ✅');
+      showToast(t('playlistDeletedToast'));
     }
 
     function showToast(msg) {
-      const t = document.getElementById('toastMsg');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2500);
+      const tEl = document.getElementById('toastMsg');
+      tEl.textContent = msg;
+      tEl.classList.add('show');
+      setTimeout(() => tEl.classList.remove('show'), 2500);
     }
 
     function renderCategoryPills(containerId, items, activeValue, onSelectFnName) {
@@ -1164,7 +1418,7 @@
 
       const groups = ['all', ...Array.from(groupSet)];
       container.innerHTML = groups.map(g => {
-        const label = g === 'all' ? `الكل (${items.length})` : g;
+        const label = g === 'all' ? t('allFilter', items.length) : g;
         const activeClass = activeValue === g ? 'active' : '';
         const safeGroup = g.replace(/'/g, "\\'");
         return `<button class="cat-pill ${activeClass}" onclick="${onSelectFnName}('${safeGroup}')">${label}</button>`;
@@ -1213,7 +1467,7 @@
       return `
         <div class="channel-card" onclick="playMedia('${ch.id}', 'live')">
           <button class="card-fav-dot ${isFav ? 'active' : ''}" onclick="toggleFav('${ch.id}', event)">★</button>
-          <span class="card-group-tag">${ch.group || 'عام'}</span>
+          <span class="card-group-tag">${ch.group || t('defaultGroup')}</span>
           ${logoHTML}
           <div class="channel-name-text">${ch.name}</div>
         </div>
@@ -1227,18 +1481,18 @@
       const loadMoreWrap = document.getElementById('liveLoadMoreWrap');
       const q = searchQuery.toLowerCase();
 
-      titleEl.textContent = selectedLiveGroup === 'all' ? 'جميع القنوات' : selectedLiveGroup;
+      titleEl.textContent = selectedLiveGroup === 'all' ? t('allChannelsTitle') : selectedLiveGroup;
 
       let list = channels;
       if (selectedLiveGroup !== 'all') {
-        list = list.filter(c => (c.group || 'عام') === selectedLiveGroup);
+        list = list.filter(c => (c.group || t('defaultGroup')) === selectedLiveGroup);
       }
       if (q) {
         list = list.filter(c => c.name.toLowerCase().includes(q) || (c.group && c.group.toLowerCase().includes(q)));
       }
 
       if (list.length === 0) {
-        grid.innerHTML = `<div class="empty-state">لا توجد قنوات حالياً. أضف رابط الاشتراك أو ملف M3U من الإعدادات.</div>`;
+        grid.innerHTML = `<div class="empty-state">${t('emptyLive')}</div>`;
         loadMoreWrap.style.display = 'none';
         return;
       }
@@ -1257,6 +1511,10 @@
         ? `playMedia('${item.id}', 'movie')`
         : `openSeriesModal('${item.id}')`;
 
+      const metaLabel = type === 'movie'
+        ? t('movieTypeLabel')
+        : t('episodesCountLabel', item.episodes?.length || 1);
+
       return `
         <div class="vod-card" onclick="${action}">
           <div class="vod-poster-wrap">
@@ -1266,7 +1524,7 @@
           </div>
           <div class="vod-info">
             <div class="vod-title">${item.title}</div>
-            <div class="vod-meta">${type === 'movie' ? 'فيلم' : `${item.episodes?.length || 1} حلقات`}</div>
+            <div class="vod-meta">${metaLabel}</div>
           </div>
         </div>
       `;
@@ -1279,11 +1537,11 @@
       const q = searchQuery.toLowerCase();
 
       let list = movies;
-      if (selectedMovieGroup !== 'all') list = list.filter(m => (m.group || 'أفلام') === selectedMovieGroup);
+      if (selectedMovieGroup !== 'all') list = list.filter(m => (m.group || t('defaultMovieGroup')) === selectedMovieGroup);
       if (q) list = list.filter(m => m.title.toLowerCase().includes(q));
 
       if (!list.length) {
-        grid.innerHTML = `<div class="empty-state">لا توجد أفلام متاحة حالياً.</div>`;
+        grid.innerHTML = `<div class="empty-state">${t('emptyMovies')}</div>`;
         loadMoreWrap.style.display = 'none';
         return;
       }
@@ -1299,11 +1557,11 @@
       const q = searchQuery.toLowerCase();
 
       let list = series;
-      if (selectedSeriesGroup !== 'all') list = list.filter(s => (s.group || 'مسلسلات') === selectedSeriesGroup);
+      if (selectedSeriesGroup !== 'all') list = list.filter(s => (s.group || t('defaultSeriesGroup')) === selectedSeriesGroup);
       if (q) list = list.filter(s => s.title.toLowerCase().includes(q));
 
       if (!list.length) {
-        grid.innerHTML = `<div class="empty-state">لا توجد مسلسلات متاحة حالياً.</div>`;
+        grid.innerHTML = `<div class="empty-state">${t('emptySeries')}</div>`;
         loadMoreWrap.style.display = 'none';
         return;
       }
@@ -1322,14 +1580,14 @@
 
       chGrid.innerHTML = favCh.length
         ? favCh.map(createChannelCard).join('')
-        : `<div class="empty-state">لا توجد قنوات مفضلة</div>`;
+        : `<div class="empty-state">${t('emptyFavChannels')}</div>`;
 
       const vodHtml = [
         ...favMov.map(m => createVodCard(m, 'movie')),
         ...favSer.map(s => createVodCard(s, 'series'))
       ].join('');
 
-      vodGrid.innerHTML = vodHtml || `<div class="empty-state">لا توجد أفلام أو مسلسلات مفضلة</div>`;
+      vodGrid.innerHTML = vodHtml || `<div class="empty-state">${t('emptyFavVod')}</div>`;
     }
 
     function openSeriesModal(seriesId) {
@@ -1339,17 +1597,21 @@
 
       document.getElementById('seriesModalTitle').textContent = item.title;
       document.getElementById('seriesModalName').textContent = item.title;
-      document.getElementById('seriesModalMeta').textContent = `الباقة: ${item.group || 'مسلسلات'} • ${item.episodes.length} حلقات`;
+      document.getElementById('seriesModalMeta').textContent = t(
+        'seriesMetaText',
+        item.group || t('defaultSeriesGroup'),
+        item.episodes.length
+      );
       document.getElementById('seriesModalPoster').src = item.poster || 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="150"><rect width="100%" height="100%" fill="%2318181D"/></svg>';
 
       const isFav = favorites.includes(item.id);
-      document.getElementById('seriesFavBtn').textContent = isFav ? '★ في المفضلة' : '⭐ إضافة للمفضلة';
+      document.getElementById('seriesFavBtn').textContent = isFav ? t('inFav') : t('addToFav');
 
       const epContainer = document.getElementById('seriesEpisodesList');
       epContainer.innerHTML = item.episodes.map((ep, idx) => `
         <div class="episode-row" onclick="playEpisode('${item.id}', ${idx})">
           <span style="font-weight:800; font-size:13px;">▶ ${ep.title}</span>
-          <span style="font-size:11px; color:var(--gold-light);">تشغيل</span>
+          <span style="font-size:11px; color:var(--gold-light);">${t('watchEpisodeBtn')}</span>
         </div>
       `).join('');
 
@@ -1396,25 +1658,25 @@
       if (!url || !url.trim()) {
         video.removeAttribute('src');
         video.load();
-        statusEl.textContent = 'رابط البث غير متوفر.';
+        statusEl.textContent = t('noStreamUrl');
         return;
       }
 
-      statusEl.textContent = 'جاري تشغيل البث...';
+      statusEl.textContent = t('playingStream');
       if (video.canPlayType('application/vnd.apple.mpegurl')) {
         video.src = url;
-        video.play().then(() => statusEl.textContent = 'يعمل الآن').catch(() => {});
+        video.play().then(() => statusEl.textContent = t('streamPlayingNow')).catch(() => {});
       } else if (window.Hls && Hls.isSupported() && url.includes('.m3u8')) {
         hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
         hlsInstance.loadSource(url);
         hlsInstance.attachMedia(video);
         hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
-          statusEl.textContent = 'يعمل الآن';
+          statusEl.textContent = t('streamPlayingNow');
           video.play().catch(() => {});
         });
       } else {
         video.src = url;
-        video.play().then(() => statusEl.textContent = 'يعمل الآن').catch(() => {});
+        video.play().then(() => statusEl.textContent = t('streamPlayingNow')).catch(() => {});
       }
     }
 
@@ -1445,13 +1707,13 @@
       if (!currentSeriesItem) return;
       toggleFav(currentSeriesItem.id);
       const isFav = favorites.includes(currentSeriesItem.id);
-      document.getElementById('seriesFavBtn').textContent = isFav ? '★ في المفضلة' : '⭐ إضافة للمفضلة';
+      document.getElementById('seriesFavBtn').textContent = isFav ? t('inFav') : t('addToFav');
     }
 
     function updatePlayerFavBtn() {
       if (!currentPlayingItem) return;
       const isFav = favorites.includes(currentPlayingItem.id);
-      document.getElementById('playerFavBtn').textContent = isFav ? '★ في المفضلة' : '⭐ إضافة للمفضلة';
+      document.getElementById('playerFavBtn').textContent = isFav ? t('inFav') : t('addToFav');
     }
 
     async function enablePiP() {
@@ -1460,10 +1722,11 @@
         if (document.pictureInPictureElement) await document.exitPictureInPicture();
         else if (video.requestPictureInPicture) await video.requestPictureInPicture();
         else if (video.webkitSetPresentationMode) video.webkitSetPresentationMode('picture-in-picture');
-      } catch (e) { showToast('ابدأ التشغيل أولاً'); }
+      } catch (e) { showToast(t('pipHint')); }
     }
 
-    function parseAndLoadM3U(m3uText, sourceName = 'اشتراك M3U') {
+    function parseAndLoadM3U(m3uText, sourceName) {
+      const resolvedSource = sourceName || t('defaultPlaylistSource');
       const lines = m3uText.split(/\r?\n/);
       let currentMeta = null;
       let addedCount = 0;
@@ -1478,9 +1741,9 @@
           const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
           const groupMatch = line.match(/group-title="([^"]*)"/i);
           currentMeta = {
-            name: nameMatch || 'بدون اسم',
+            name: nameMatch || t('untitledItem'),
             logo: logoMatch ? logoMatch[1] : '',
-            group: groupMatch && groupMatch[1].trim() ? groupMatch[1].trim() : 'قنوات عامة'
+            group: groupMatch && groupMatch[1].trim() ? groupMatch[1].trim() : t('defaultLiveGroup')
           };
         } else if (line && !line.startsWith('#') && currentMeta) {
           const url = line;
@@ -1534,19 +1797,19 @@
       }
 
       if (addedCount > 0) {
-        importedMeta = { source: sourceName, updatedAt: new Date().toISOString() };
+        importedMeta = { source: resolvedSource, updatedAt: new Date().toISOString() };
       }
 
       saveStorage();
       renderAll();
-      showToast(`تم استيراد ${addedCount} عنصر وتقسيم الباقات ✅`);
+      showToast(t('importedCountToast', addedCount));
     }
 
     async function importM3UFromUrl() {
       const url = document.getElementById('m3uUrlInput').value.trim();
-      if (!url) return showToast('أدخل رابط M3U أولاً');
+      if (!url) return showToast(t('enterM3uUrlToast'));
 
-      showToast('جاري تحميل الاشتراك...');
+      showToast(t('loadingPlaylistToast'));
 
       try {
         const directRes = await fetch(url, { cache: 'no-store' });
@@ -1581,7 +1844,7 @@
         }
       }
 
-      showToast('تعذر الجلب من الرابط الخارجي، ارفع ملف .m3u مباشرة');
+      showToast(t('proxyFailedToast'));
     }
 
     function importM3UFromFile(event) {
@@ -1618,7 +1881,7 @@
       renderFavorites();
     }
 
-    renderAll();
+    applyLanguageUI(false);
   </script>
 </body>
 </html>
