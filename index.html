@@ -680,6 +680,13 @@
       border-color: transparent;
     }
 
+    .backup-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
     .playlist-status-box {
       background: #121216;
       border: 1px solid rgba(212, 175, 55, 0.18);
@@ -950,6 +957,21 @@
         </div>
       </div>
 
+      <!-- Export & Import Backup Card -->
+      <div class="info-card">
+        <h3 data-i18n="backupTitle">💾 تصدير واستيراد البيانات</h3>
+        <p style="font-size:12px; color:#A0A0AA;" data-i18n="backupDesc">
+          احفظ نسخة احتياطية كاملة للقنوات والأفلام والمسلسلات والمفضلة أو استعدها من ملف JSON:
+        </p>
+        <div class="backup-actions">
+          <button class="btn-gold" onclick="exportBackupData()" data-i18n="exportDataBtn">تصدير البيانات</button>
+          <label class="btn-dark" style="text-align:center; cursor:pointer;">
+            <span data-i18n="importDataBtn">استيراد البيانات</span>
+            <input type="file" id="backupFileInput" accept=".json,application/json" style="display:none;" onchange="importBackupData(event)" />
+          </label>
+        </div>
+      </div>
+
       <!-- Design Credits Card -->
       <div class="copyright-card">
         <div class="copyright-text" data-i18n="copyrightText">حقوق التصميم : ابو فهد 0554727575</div>
@@ -1084,6 +1106,13 @@
         savedPlaylistSummary: (src, total) => `${src} (${total} عنصر محفوظ)`,
         defaultSavedPlaylist: 'اشتراك محفوظ',
         deletePlaylistBtn: 'حذف القائمة',
+        backupTitle: '💾 تصدير واستيراد البيانات',
+        backupDesc: 'احفظ نسخة احتياطية كاملة للقنوات والأفلام والمسلسلات والمفضلة أو استعدها من ملف JSON:',
+        exportDataBtn: 'تصدير البيانات',
+        importDataBtn: 'استيراد البيانات',
+        exportSuccessToast: 'تم تصدير النسخة الاحتياطية بنجاح ✅',
+        importSuccessToast: 'تم استيراد النسخة الاحتياطية بنجاح ✅',
+        invalidBackupToast: 'ملف النسخة الاحتياطية غير صالح ❌',
         copyrightText: 'حقوق التصميم : ابو فهد 0554727575',
         navLive: 'القنوات',
         navMovies: 'الأفلام',
@@ -1152,6 +1181,13 @@
         savedPlaylistSummary: (src, total) => `${src} (${total} items saved)`,
         defaultSavedPlaylist: 'Saved Subscription',
         deletePlaylistBtn: 'Delete List',
+        backupTitle: '💾 Export & Import Data',
+        backupDesc: 'Export a full backup of channels, movies, series, and favorites or restore from a JSON file:',
+        exportDataBtn: 'Export Data',
+        importDataBtn: 'Import Data',
+        exportSuccessToast: 'Backup exported successfully ✅',
+        importSuccessToast: 'Backup imported successfully ✅',
+        invalidBackupToast: 'Invalid backup file ❌',
         copyrightText: 'Designed by : Abo Fahad 0554727575',
         navLive: 'Live TV',
         navMovies: 'Movies',
@@ -1358,6 +1394,71 @@
       }
       updateCounters();
       updateImportedStatusUI();
+    }
+
+    function exportBackupData() {
+      const payload = {
+        app: 'ABO_FAHAD_IPTV',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        lang: currentLang,
+        channels,
+        movies,
+        series,
+        favorites,
+        importedMeta
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `abofahad-iptv-backup-${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(t('exportSuccessToast'));
+    }
+
+    function importBackupData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!data || typeof data !== 'object' || (!Array.isArray(data.channels) && !Array.isArray(data.movies) && !Array.isArray(data.series))) {
+            showToast(t('invalidBackupToast'));
+            return;
+          }
+
+          channels = Array.isArray(data.channels) ? data.channels : [];
+          movies = Array.isArray(data.movies) ? data.movies : [];
+          series = Array.isArray(data.series) ? data.series : [];
+          favorites = Array.isArray(data.favorites) ? data.favorites : [];
+          importedMeta = data.importedMeta || null;
+
+          selectedLiveGroup = 'all';
+          selectedMovieGroup = 'all';
+          selectedSeriesGroup = 'all';
+
+          if (data.lang && TRANSLATIONS[data.lang]) {
+            currentLang = data.lang;
+            localStorage.setItem('abofahad_iptv_lang', currentLang);
+          }
+
+          saveStorage();
+          applyLanguageUI(false);
+          showToast(t('importSuccessToast'));
+        } catch (err) {
+          console.warn('Backup import error:', err);
+          showToast(t('invalidBackupToast'));
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
     }
 
     function updateCounters() {
